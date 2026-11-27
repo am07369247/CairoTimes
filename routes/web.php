@@ -12,7 +12,11 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [RegisterController::class, 'store']);
 
     Route::get('/login', [LoginController::class, 'show'])->name('login');
-    Route::post('/login', [LoginController::class, 'store']);
+
+    // throttle: Laravel's rate-limiting middleware.
+   // login: The name of the limiter you registered in RateLimiter::for('login', ...).
+   
+    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:login');
 });
 
 Route::middleware('auth')->group(function () {

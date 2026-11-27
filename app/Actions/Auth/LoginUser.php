@@ -17,7 +17,12 @@ class LoginUser
             ]);
         }
 
-        request()->session()->regenerate();
+        // Regenerate the session only when a session is available (web authentication).
+        // cuz this Action class both web & api
+        // web routes has sessions by default, apis don't!
+        if(request()->hasSession()) {
+           request()->session()->regenerate();
+        }
 
         return Auth::user();
     }
