@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,11 +16,47 @@ Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'show'])->name('login');
 
     // throttle: Laravel's rate-limiting middleware.
-   // login: The name of the limiter you registered in RateLimiter::for('login', ...).
-   
+    // login: The name of the limiter you registered in RateLimiter::for('login', ...).
+
     Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:login');
+
+    // Forgot Password
+    Route::get('/forgot-password', [PasswordResetController::class, 'create'])
+        ->name('password.request');
+
+
+    // throttle:6,1, a named limiter lets you customize the limit and key, such as limiting attempts by email address and IP.
+    // explicitly defines a static rate limit of 6 requests per 1 minute
+
+    Route::post('/forgot-password', [PasswordResetController::class, 'send'])
+        ->middleware('throttle:6,1')
+        ->name('password.email');
+
+    // Reset Password
+    Route::get('/reset-password/{token}', [PasswordResetController::class, 'edit'])
+        ->name('password.reset');
+
+    Route::post('/reset-password', [PasswordResetController::class, 'update'])
+        ->middleware('throttle:6,1')
+        ->name('password.update');
 });
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', LogoutController::class)->name('logout');
+
+    // Email Verification
+    Route::get('/email/verify', [EmailVerificationController::class, 'notice'])
+        ->name('verification.notice');
+
+    Route::post('/email/verification-notification', [
+        EmailVerificationController::class,
+        'send',
+    ])->middleware('throttle:6,1')
+      ->name('verification.send');
+
+    Route::get('/email/verify/{user}/{token}', [
+        EmailVerificationController::class,
+        'verify',
+    ])->middleware('throttle:6,1')
+      ->name('verification.verify');
 });

@@ -7,6 +7,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use App\Actions\Auth\SendEmailVerificationAction;
+
 
 class RegisterController extends Controller
 {
@@ -18,7 +20,9 @@ class RegisterController extends Controller
     public function store(RegisterRequest $request, RegisterUser $action): RedirectResponse
     {
         $user = $action->execute($request->validated());
+        // app() -> create instance of a some class!
+        app(SendEmailVerificationAction::class)->execute($user);
         Auth::login($user);
-        return redirect('/')->with('success', __('auth.registered'));
+        return redirect()->route('verification.notice');
     }
 }

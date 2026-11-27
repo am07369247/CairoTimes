@@ -5,18 +5,19 @@ return [
     'welcome_nav'           => 'Hello, :name',
     'welcome_guest_title'   => 'Welcome to CairoTimes',
     'welcome_guest_subtitle'=> 'Your window to Egypt and the world. Discover the latest news, explore stories, and stay informed.',
-    'welcome_tagline' => 'Ancient Egypt • Modern Experience',
+    'welcome_tagline'       => 'Ancient Egypt • Modern Experience',
     'welcome_user_title'    => 'Welcome back, :name!',
     'welcome_user_subtitle' => 'We are glad to have you with us. Stay connected and discover the latest stories.',
     'logout'                => 'Log out',
 
     // Login
-    'login_title'       => 'Welcome back',
-    'login_subtitle'    => 'Sign in to continue to CairoTimes.',
-    'submit_login'      => 'Sign in',
-    'no_account'        => "Don't have an account?",
-    'register_link'     => 'Create one',
-    'forgot_password'   => 'Forgot password?',
+    'login_title'           => 'Welcome back',
+    'login_subtitle'        => 'Sign in to continue to CairoTimes.',
+    'submit_login'          => 'Sign in',
+    'no_account'            => "Don't have an account?",
+    'register_link'         => 'Create one',
+    'forgot_password'       => 'Forgot password?',
+    'back_to_login'         => 'Back to Login',
 
     // Register
     'register_title'        => 'Join the Times',
@@ -33,6 +34,36 @@ return [
     'have_account'          => 'Already have an account?',
     'login_link'            => 'Log in',
 
+    // Email verification
+    'verify_email_title'       => 'Verify Email',
+    'verify_email_heading'     => 'Verify Your Email',
+    'verify_email_message'     => 'Please verify your email address using the link we sent you.',
+    'verify_email_subject'     => 'Verify Your CairoTimes Account',
+    'verify_email_button'      => 'Verify Email Address',
+    'verification_sent'        => 'A new verification link has been sent to your email.',
+    'resend_verification'      => 'Resend Verification Email',
+    'email_verified'           => 'Your email address has been verified successfully.',
+    'invalid_or_expired_link'  => 'This link is invalid or has expired.',
+    'link_expires_in_one_hour' => 'This link expires in one hour.',
+
+    // Forgot password
+    'forgot_password_title'    => 'Forgot Password',
+    'forgot_password_heading'  => 'Forgot Your Password?',
+    'forgot_password_message'  => 'Enter your email address and we will send you a password reset link.',
+    'forgot_password_link'     => 'Forgot password?',
+    'send_reset_link'          => 'Send Reset Link',
+    'password_reset_link_sent' => 'If an account exists for that email, a password reset link has been sent.',
+
+    // Reset password
+    'reset_password_title'   => 'Reset Password',
+    'reset_password_heading' => 'Reset Your Password',
+    'reset_password_subject' => 'Reset Your CairoTimes Password',
+    'reset_password_message' => 'We received a request to reset your password.',
+    'reset_password_button'  => 'Reset Password',
+    'password_reset_success' => 'Your password has been reset successfully.',
+    'new_password'           => 'New Password',
+    'confirm_password'       => 'Confirm Password',
+
     // Shared
     'fix_errors'            => 'Please fix the following',
     'brand_tagline'         => 'News · Egypt · Since 2025',
@@ -40,6 +71,4 @@ return [
 
     // Authentication errors
     'failed'                => 'These credentials do not match our records.',
-
 ];
-

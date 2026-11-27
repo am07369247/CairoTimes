@@ -1,4 +1,3 @@
-```blade
 @extends('layouts.guest')
 
 @section('title', __('auth.login_title') . ' — CairoTimes')
@@ -134,14 +133,12 @@
                     </div>
 
                     {{-- Forgot password --}}
-                    @if (Route::has('password.request'))
-                        <div class="flex justify-end text-sm">
-                            <a href="{{ route('password.request') }}"
-                               class="text-red-600 font-semibold hover:text-red-700 hover:underline">
-                                {{ __('auth.forgot_password') }}
-                            </a>
-                        </div>
-                    @endif
+                    <div class="flex justify-end text-sm">
+                        <a href="{{ route('password.request') }}"
+                            class="text-red-600 font-semibold hover:text-red-700 hover:underline">
+                            {{ __('auth.forgot_password') }}
+                        </a>
+                </div>
 
                     {{-- Submit --}}
                     <button
@@ -176,4 +173,3 @@
 
     </div>
 @endsection
-```

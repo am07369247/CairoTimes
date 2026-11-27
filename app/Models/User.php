@@ -14,10 +14,10 @@ class User extends Authenticatable
     // mass-assignment[control input]
 
     protected $fillable = [
-        'firstname', 'lastname', 'username', 'email', 'password', 'phone',
+        'firstname', 'lastname', 'username', 'email', 'email_verified_at', 'password', 'phone',
         'avatar', 'role', 'status', 'bio',
         'email_verification_token', 'email_verification_expires',
-        'password_reset_token', 'password_reset_expires',
+        'password_reset_token', 'password_reset_expires'
     ];
 
     // to Never include them in JSON APIs[control output]
@@ -34,6 +34,7 @@ class User extends Authenticatable
 
    // this use Carbon object to handle date and time, so you can call methods like isPast() on it.
     protected $casts = [
+        'email_verified_at' => 'datetime',
         'email_verification_expires' => 'datetime',
         'password_reset_expires'     => 'datetime',
     ];
