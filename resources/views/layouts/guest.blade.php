@@ -1,5 +1,11 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
+<html lang="{{ app()->getLocale() }}"
+     {{--
+     If the current language is ar, use rtl (Right to Left).
+     Otherwise, use ltr (Left to Right).
+     --}}
+      dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -54,17 +60,17 @@
 </head>
 <body class="min-h-screen relative bg-[#0a0503] text-gray-900 antialiased">
 
-    {{-- ═══ DECORATION WRAPPER (fixed, clipped, no scroll impact) ═══ --}}
+    {{-- ═══ DECORATION WRAPPER ═══ --}}
     <div class="fixed inset-0 overflow-hidden pointer-events-none">
 
         {{-- LAYER 1: Gradient sky --}}
         <div class="absolute inset-0 bg-gradient-to-b from-[#1a0705] via-[#2a0b08] to-[#3b0f0a]"></div>
 
-        {{-- LAYER 2: Sun glow behind card --}}
+        {{-- LAYER 2: Sun glow --}}
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full"
              style="background: radial-gradient(circle, rgba(249,115,22,0.18) 0%, rgba(185,28,28,0.10) 35%, transparent 70%);"></div>
 
-        {{-- LAYER 3: Twinkling stars --}}
+        {{-- LAYER 3: Stars --}}
         <div class="absolute inset-0">
             @php $stars = [[8,12],[15,8],[23,16],[32,10],[41,14],[55,9],[63,18],[72,11],[81,15],[90,10],[12,28],[25,34],[38,25],[51,31],[64,27],[77,33],[88,29],[6,45],[18,52],[31,48],[44,55],[57,49],[70,53],[83,47],[94,51]]; @endphp
             @foreach ($stars as $i => $s)
@@ -113,7 +119,7 @@
             </svg>
         </div>
 
-        {{-- LAYER 5: Pyramid silhouettes --}}
+        {{-- LAYER 5: Pyramids --}}
         <div class="absolute -bottom-2 left-0 right-0 h-[40vh] opacity-[0.35]">
             <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYEnd slice" class="w-full h-full">
                 <defs>
@@ -128,7 +134,7 @@
             </svg>
         </div>
 
-        {{-- LAYER 6: Ankh left (slow rotation) --}}
+        {{-- LAYER 6: Ankh left --}}
         <div class="absolute top-[18%] left-10 hidden lg:block opacity-[0.12] slow-rotate" style="animation-duration: 180s;">
             <svg viewBox="0 0 100 150" class="w-20 h-32 text-amber-300" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
                 <ellipse cx="50" cy="30" rx="18" ry="22"/>
@@ -149,9 +155,23 @@
 
     </div>
 
-    {{-- ═══ CONTENT (scrollable, above decorations) ═══ --}}
+    {{-- ═══ CONTENT ═══ --}}
     <div class="relative z-10 min-h-screen flex items-center justify-center p-4 py-10">
         @yield('content')
+    </div>
+
+    {{-- Language switcher --}}
+    <div class="fixed bottom-4 right-4 z-20 flex gap-2 text-xs">
+        @foreach (config('app.available_locales') as $code => $name)
+            <a href="?lang={{ $code }}"
+               @class([
+                   'px-3 py-1.5 rounded-lg backdrop-blur transition',
+                   'bg-amber-500 text-black font-bold' => app()->getLocale() === $code,
+                   'bg-white/10 text-amber-100 hover:bg-white/20' => app()->getLocale() !== $code,
+               ])>
+                {{ $name }}
+            </a>
+        @endforeach
     </div>
 </body>
 </html>

@@ -77,10 +77,17 @@ return [
     | set to any locale for which you plan to have translation strings.
     |
     */
-
+    // default language the application uses.
     'locale' => env('APP_LOCALE', 'en'),
 
+    // The backup language used when a translation is missing in the current locale.
+    //  If locale = 'ar' but a French translation key doesn't exist, Laravel falls back to 'en'.
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
+
+    'available_locales' => [
+        'en' => 'English',
+         'ar' => 'العربية'
+    ],
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
