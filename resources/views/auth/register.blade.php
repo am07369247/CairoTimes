@@ -161,10 +161,12 @@
                 </form>
 
                 <div class="mt-5 pt-4 border-t border-gray-200/70 text-center text-sm text-gray-600">
-                    // This is Laravel's translation helper.
-                    // It looks for a translation key named have_account inside the auth translation file.
+                    {{--
+                    This is Laravel's translation helper.
+                    It looks for a translation key named have_account inside the auth translation file.
+                    --}}
                     {{ __('auth.have_account') }}
-                    <a href="" class="text-red-600 font-semibold hover:text-red-700 hover:underline">{{ __('auth.login_link') }}</a>
+                    <a href="{{ route('login') }}" class="text-red-600 font-semibold hover:text-red-700 hover:underline">{{ __('auth.login_link') }}</a>
                 </div>
             </div>
         </div>

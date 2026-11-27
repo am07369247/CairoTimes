@@ -12,6 +12,8 @@ class RegisterController extends Controller
     public function store(RegisterRequest $request, RegisterUser $action): JsonResponse
     {
         $user  = $action->execute($request->validated());
+
+        // This Laravel Sanctum code creates a new API token for $user labeled 'web' and extracts its unhashed string value into $token.
         $token = $user->createToken('web')->plainTextToken;
 
         return response()->json([
