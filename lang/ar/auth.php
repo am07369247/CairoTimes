@@ -14,6 +14,7 @@ return [
     'login_title'            => 'مرحباً بعودتك',
     'login_subtitle'         => 'سجّل الدخول للمتابعة إلى كايرو تايمز.',
     'submit_login'           => 'تسجيل الدخول',
+    'remember_me'            => 'تذكرني',
     'no_account'             => 'ليس لديك حساب؟',
     'register_link'          => 'أنشئ حساباً',
     'forgot_password'        => 'هل نسيت كلمة المرور؟',
@@ -40,9 +41,14 @@ return [
     'verify_email_message'     => 'يرجى تأكيد بريدك الإلكتروني من خلال الرابط الذي أرسلناه إليك.',
     'verify_email_subject'     => 'تأكيد حسابك في CairoTimes',
     'verify_email_button'      => 'تأكيد البريد الإلكتروني',
+    'verify_email_greeting'    => 'مرحباً :name،',
+    'verify_email_line'        => 'اضغط على الزر أدناه لتأكيد بريدك الإلكتروني.',
+    'verify_email_footer'      => 'هذا الرابط ينتهي خلال 24 ساعة. إذا لم تنشئ حساباً، تجاهل هذه الرسالة.',
+    'verify_email_salutation'  => 'كايرو تايمز',
     'verification_sent'        => 'تم إرسال رابط تأكيد جديد إلى بريدك الإلكتروني.',
     'resend_verification'      => 'إعادة إرسال رسالة التأكيد',
     'email_verified'           => 'تم تأكيد بريدك الإلكتروني بنجاح.',
+    'already_verified'         => 'بريدك مؤكد بالفعل.',
     'invalid_or_expired_link'  => 'هذا الرابط غير صالح أو انتهت صلاحيته.',
     'link_expires_in_one_hour' => 'تنتهي صلاحية هذا الرابط خلال ساعة.',
 
@@ -64,11 +70,48 @@ return [
     'new_password'           => 'كلمة المرور الجديدة',
     'confirm_password'       => 'تأكيد كلمة المرور',
 
+    // Reset email body
+    'reset_email_greeting'   => 'مرحباً :name،',
+    'reset_email_line'       => 'طلبت إعادة تعيين كلمة المرور. اضغط أدناه لاختيار كلمة مرور جديدة.',
+    'reset_email_expiry'     => 'هذا الرابط ينتهي خلال 60 دقيقة.',
+    'reset_email_footer'     => 'إذا لم تطلب هذا، تجاهل هذه الرسالة — كلمة مرورك لن تتغير.',
+    'reset_email_salutation' => 'كايرو تايمز',
+
+    // الملف الشخصي
+    'profile_title'           => 'ملفي الشخصي',
+    'edit_profile'            => 'تعديل الملف الشخصي',
+    'update_profile_text'     => 'قم بتحديث معلوماتك الشخصية.',
+    'member_since'            => 'عضو منذ',
+    'about'                   => 'نبذة عني',
+    'contact_information'     => 'معلومات التواصل',
+    'your_activity'           => 'نشاطك',
+    'bio'                     => 'نبذة شخصية',
+    'profile_picture'         => 'الصورة الشخصية',
+    'current_profile_picture' => 'الصورة الشخصية الحالية',
+    'save_changes'            => 'حفظ التغييرات',
+    'cancel'                  => 'إلغاء',
+    'choose_file' => 'اختر ملفاً',
+    'no_file_chosen' => 'لم يتم اختيار أي ملف',
+    'profile_updated' => 'تم تحديث ملفك الشخصي بنجاح.',
+    //Password
+    'change_password'        => 'تغيير كلمة المرور',
+    'current_password'      => 'كلمة المرور الحالية',
+    'new_password_optional' => 'كلمة المرور الجديدة (اختياري)',
+    'password_confirmation' => 'تأكيد كلمة المرور الجديدة',
+    'password_hint'          => 'اترك حقول كلمة المرور فارغة إذا كنت لا تريد تغييرها.',
+
+    // إحصائيات النشاط
+    'stat_articles'           => 'المقالات',
+    'stat_followers'          => 'المتابعون',
+    'stat_following'          => 'يتابع',
+    'stat_bookmarks'          => 'المحفوظات',
+
+
     // Shared
-    'fix_errors'             => 'يرجى تصحيح ما يلي',
-    'brand_tagline'          => 'أخبار · مصر · منذ 2025',
-    'brand_footer'           => 'كايرو تايمز · النيل لا يتوقف',
+    'fix_errors'            => 'يرجى تصحيح ما يلي',
+    'brand_tagline'         => 'أخبار · مصر · منذ 2025',
+    'brand_footer'          => 'كايرو تايمز · النيل لا يتوقف',
 
     // Authentication errors
-    'failed'                 => 'بيانات الاعتماد هذه لا تطابق سجلاتنا.',
+    'failed'                => 'بيانات الاعتماد هذه لا تطابق سجلاتنا.',
 ];
