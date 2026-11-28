@@ -2,9 +2,8 @@
 
 namespace App\Actions\Auth;
 
-use App\Mail\VerifyEmailMail;
+use App\Jobs\SendVerificationEmailJob;
 use App\Models\User;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 class SendEmailVerificationAction
@@ -28,6 +27,6 @@ class SendEmailVerificationAction
             'token' => $token,
         ]);
 
-        Mail::to($user)->send(new VerifyEmailMail($user, $url));
+        SendVerificationEmailJob::dispatch($user, $url);
     }
 }

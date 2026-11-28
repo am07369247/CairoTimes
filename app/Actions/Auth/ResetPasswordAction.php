@@ -22,7 +22,7 @@ class ResetPasswordAction
             ! $user->password_reset_token ||
             ! $user->password_reset_expires ||
             now() > $user->password_reset_expires ||
-            !$user->password_reset_token != hash('sha256', $token)
+            $user->password_reset_token != hash('sha256', $token)
         ) {
             return false;
         }
