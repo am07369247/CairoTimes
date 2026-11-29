@@ -1,0 +1,82 @@
+<?php
+
+return [
+    // Dashboard
+    'dashboard_title'     => 'Dashboard',
+    'dashboard_subtitle'  => 'Overview of CairoTimes activity.',
+    'dashboard_link'      => 'Admin Panel',
+    'panel'               => 'Admin',
+    'overview'            => 'Overview',
+    'live_status'         => 'Live',
+
+    // Nav
+    'nav_dashboard'       => 'Dashboard',
+    'nav_categories'      => 'Categories',
+    'nav_tags'            => 'Tags',
+    'nav_back_home'       => 'Back to site',
+    'nav_section_main'    => 'Main',
+
+    // Stats
+    'stat_users'          => 'Users',
+    'stat_articles'       => 'Articles',
+    'stat_published'      => 'published',
+    'stat_drafts'         => 'drafts',
+    'stat_categories'     => 'Categories',
+    'stat_tags'           => 'Tags',
+    'stat_comments'       => 'Comments',
+    'stat_reactions'      => 'Reactions',
+
+    // Stat subtitles
+    'total_registered'    => 'Total registered users',
+    'content_sections'    => 'Content sections',
+    'topics_tracked'      => 'Topics tracked',
+
+    // Latest
+    'latest_articles'     => 'Latest Articles',
+    'latest_users'        => 'Latest Users',
+    'view_all'            => 'View all',
+    'no_articles_yet'     => 'No articles yet.',
+    'no_users_yet'        => 'No users yet.',
+    'role_admin'          => 'Admin',
+    'role_user'           => 'User',
+
+    // Categories
+    'categories_title'        => 'Categories',
+    'categories_subtitle'     => 'Manage article categories.',
+    'new_category'            => 'New Category',
+    'edit_category'           => 'Edit Category',
+    'category_name'           => 'Name',
+    'category_description'    => 'Description (optional)',
+
+    // Tags
+    'tags_title'              => 'Tags',
+    'tags_subtitle'           => 'Manage article tags.',
+    'new_tag'                 => 'New Tag',
+    'edit_tag'                => 'Edit Tag',
+    'tag_name'                => 'Name',
+
+    // Shared actions
+    'articles'                => 'articles',
+    'slug_hint'               => 'A URL-friendly slug will be created automatically.',
+    'current_slug'            => 'Current slug',
+    'save'                    => 'Save',
+    'cancel'                  => 'Cancel',
+    'edit'                    => 'Edit',
+    'delete'                  => 'Delete',
+
+    // Confirmations
+    'confirm_delete_category' => 'Delete this category? Articles will become uncategorized.',
+    'confirm_delete_tag'      => 'Delete this tag? It will be removed from all articles.',
+
+    // Empty states
+    'no_categories'           => 'No categories yet.',
+    'no_tags'                 => 'No tags yet.',
+
+    // Flash
+    'created'                 => 'Created successfully.',
+    'updated'                 => 'Updated successfully.',
+    'deleted'                 => 'Deleted successfully.',
+
+    // Navigation
+    'back_to_list'            => '← Back to list',
+];

@@ -12,7 +12,8 @@
                 bg-gradient-to-br from-red-600 to-red-950
                 border border-amber-400/30
                 flex items-center justify-center
-                shadow-xl shadow-red-950/50">
+                shadow-xl shadow-red-950/50
+                hover:scale-105 transition duration-300">
 
         <span class="text-5xl text-amber-300">☥</span>
 
@@ -25,7 +26,7 @@
             CAIRO<span class="text-orange-200">TIMES</span>
         </h2>
 
-        <p class="{{ app()->getLocale() === 'ar' ? 'text-xl' : 'text-xs'}}  text-amber-100/40 tracking-[0.4em] mt-2 uppercase">
+        <p class="{{ app()->getLocale() === 'ar' ? 'text-xl' : 'text-xs' }} text-amber-100/40 tracking-[0.4em] mt-2 uppercase">
             {{ __('auth.welcome_tagline') }}
         </p>
     </div>
@@ -33,17 +34,41 @@
     {{-- Authentication --}}
     @auth
 
-        {{-- Welcome with Full Name --}}
+        {{-- Welcome --}}
         <h1 class="font-display text-4xl md:text-6xl font-bold text-amber-100 mb-6">
             {{ __('auth.welcome_user_title', ['name' => auth()->user()->firstname]) }}
         </h1>
-
 
         {{-- Welcome Subtitle --}}
         <p class="text-orange-100/70 text-lg md:text-xl
                   leading-relaxed mb-10">
             {{ __('auth.welcome_user_subtitle') }}
         </p>
+
+        {{-- Admin Dashboard --}}
+        @if (auth()->user()->role === 'admin')
+            <div class="mb-5">
+                <a href="{{ route('admin.dashboard') }}"
+                   class="group inline-flex items-center gap-3 px-7 py-4 rounded-xl
+                          bg-gradient-to-r from-amber-400 to-yellow-500
+                          text-zinc-950 font-bold
+                          shadow-lg shadow-amber-500/20
+                          hover:shadow-amber-400/40 hover:-translate-y-1
+                          transition duration-300">
+
+                    <svg class="w-5 h-5 group-hover:rotate-12 transition duration-300"
+                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2-2v-2z"/>
+                    </svg>
+
+                    {{ __('admin.dashboard_link') }}
+
+                    <span class="text-lg group-hover:translate-x-1 transition duration-300">→</span>
+                </a>
+            </div>
+        @endif
 
         {{-- Logout --}}
         <form method="POST" action="{{ route('logout') }}">

@@ -15,6 +15,7 @@ class UserFactory extends Factory
         return [
             'firstname' => fake()->firstName(),
             'lastname'  => fake()->lastName(),
+            // we replace dots to pass alpha_dash validation in controller!
             'username'  => Str::replace('.', '', fake()->unique()->userName()),
             'email'     => fake()->unique()->safeEmail(),
             // Why a fixed value? Because tests need a known password.
