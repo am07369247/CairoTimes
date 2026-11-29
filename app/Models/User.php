@@ -37,6 +37,7 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'email_verification_expires' => 'datetime',
         'password_reset_expires'     => 'datetime',
+        'password' => 'hashed'
     ];
 
     // --- Relationships ---

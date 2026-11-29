@@ -10,6 +10,7 @@ class UpdateProfile
 {
     public function execute(User $user, array $data): User
     {
+
         if (isset($data['avatar']) && $data['avatar'] instanceof UploadedFile) {
             $data['avatar'] = $this->handleAvatar($user, $data['avatar']);
         }
@@ -29,7 +30,7 @@ class UpdateProfile
         if ($user->avatar) {
             Storage::disk('public')->delete($user->avatar);
         }
-        
+
         // php artisan storage:link
         // creates a symlink public/storage → storage/app/public. Now /storage/avatars/xyz.jpg serves storage/app/public/avatars/xyz.jpg
         // Why this pattern exists: the storage/ folder should never be web-accessible directly (for security — some files are private). Only the public/ part is exposed via the symlink. Without the symlink, avatars won't load.

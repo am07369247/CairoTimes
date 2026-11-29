@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 class UserFactory extends Factory
 {
@@ -14,7 +15,7 @@ class UserFactory extends Factory
         return [
             'firstname' => fake()->firstName(),
             'lastname'  => fake()->lastName(),
-            'username'  => fake()->unique()->userName(),
+            'username'  => Str::replace('.', '', fake()->unique()->userName()),
             'email'     => fake()->unique()->safeEmail(),
             // Why a fixed value? Because tests need a known password.
             'password'  => bcrypt('password'),
