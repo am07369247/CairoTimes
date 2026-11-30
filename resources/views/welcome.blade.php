@@ -1,4 +1,3 @@
-
 @extends('layouts.guest')
 
 @section('title', config('app.name', 'CairoTimes'))
@@ -45,9 +44,49 @@
             {{ __('auth.welcome_user_subtitle') }}
         </p>
 
-        {{-- Admin Dashboard --}}
-        @if (auth()->user()->role === 'admin')
-            <div class="mb-5">
+        {{-- Primary Navigation & Admin Dashboard --}}
+        <div class="mb-5 flex flex-wrap items-center justify-center gap-4">
+            <a href="{{ route('articles.index') }}"
+               class="group inline-flex items-center gap-3 px-7 py-4 rounded-xl
+                      bg-gradient-to-r from-amber-400 to-yellow-500
+                      text-zinc-950 font-bold
+                      shadow-lg shadow-amber-500/20
+                      hover:shadow-amber-400/40 hover:-translate-y-1
+                      transition duration-300">
+
+                <svg class="w-5 h-5 group-hover:rotate-12 transition duration-300"
+                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+                </svg>
+
+                {{ __('articles.title') }}
+
+                <span class="text-lg group-hover:translate-x-1 transition duration-300">→</span>
+            </a>
+
+            <a href="{{ route('profile.show') }}"
+               class="group inline-flex items-center gap-3 px-7 py-4 rounded-xl
+                      bg-gradient-to-r from-amber-400 to-yellow-500
+                      text-zinc-950 font-bold
+                      shadow-lg shadow-amber-500/20
+                      hover:shadow-amber-400/40 hover:-translate-y-1
+                      transition duration-300">
+
+                <svg class="w-5 h-5 group-hover:rotate-12 transition duration-300"
+                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                </svg>
+
+                {{ __('auth.profile_title') }}
+
+                <span class="text-lg group-hover:translate-x-1 transition duration-300">→</span>
+            </a>
+
+            @if (auth()->user()->role === 'admin')
                 <a href="{{ route('admin.dashboard') }}"
                    class="group inline-flex items-center gap-3 px-7 py-4 rounded-xl
                           bg-gradient-to-r from-amber-400 to-yellow-500
@@ -60,15 +99,15 @@
                          fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round"
                               stroke-width="2"
-                              d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2-2v-2z"/>
+                              d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
                     </svg>
 
                     {{ __('admin.dashboard_link') }}
 
                     <span class="text-lg group-hover:translate-x-1 transition duration-300">→</span>
                 </a>
-            </div>
-        @endif
+            @endif
+        </div>
 
         {{-- Logout --}}
         <form method="POST" action="{{ route('logout') }}">

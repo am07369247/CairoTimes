@@ -39,4 +39,9 @@ class UserFactory extends Factory
     {
         return $this->state(fn () => ['status' => 'suspended']);
     }
+
+    public function verified(): static
+    {
+        return $this->state(fn () => ['email_verified_at' => now()]);
+    }
 }
