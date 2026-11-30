@@ -3,11 +3,13 @@
 return [
     // Masthead & navigation
     'title'                 => 'Articles',
+    'content'               => 'Content',
     'subtitle'              => 'Read the latest from CairoTimes.',
     'write'                 => 'Write Article',
     'all'                   => 'All',
     'empty'                 => 'No articles yet. Be the first to write one!',
     'nav_home'              => 'Home',
+    'nav_profile'           => 'Profile',
     'nav_menu'              => 'Menu',
     'tagline'               => 'Independent stories, ideas and voices from Cairo and beyond.',
 
@@ -16,7 +18,12 @@ return [
     'latest'                => 'Latest stories',
     'stories'               => 'stories',
     'start_writing'         => 'Start writing',
+    'min_read'              => ':minutes min read',
+    'min_read_short'        => 'min read',
     'published_on'          => 'Published :date',
+    'share_story'           => 'Share this story',
+    'copy_link'             => 'Copy link',
+    'copied'                => 'Copied!',
     'about_author'          => 'About the author',
     'no_bio'                => 'This writer has not added a bio yet.',
     'back_to_articles'      => 'All stories',
@@ -53,8 +60,12 @@ return [
     'draft_saved'           => 'Draft saved.',
     'updated_success'       => 'Article updated.',
     'deleted_success'       => 'Article deleted.',
+    'back_to_list'          => '← Back to articles',
+    'back_to_article'       => '← Back to article',
 
     // Footer
+    'footer_sections'       => 'Sections',
     'footer_rights'         => 'All rights reserved.',
     'footer_made'           => 'Made with care in Cairo.',
+    'language'              => 'Language',
 ];

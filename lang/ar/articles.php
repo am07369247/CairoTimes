@@ -3,11 +3,13 @@
 return [
     // Masthead & navigation
     'title'                 => 'المقالات',
+    'content'               => 'المحتوى',
     'subtitle'              => 'اقرأ آخر ما نشرته كايرو تايمز.',
     'write'                 => 'اكتب مقالاً',
     'all'                   => 'الكل',
     'empty'                 => 'لا مقالات بعد. كن أول من يكتب!',
     'nav_home'              => 'الرئيسية',
+    'nav_profile'           => 'الملف الشخصي',
     'nav_menu'              => 'القائمة',
     'tagline'               => 'قصص وأفكار وأصوات مستقلة من القاهرة وما وراءها.',
 
@@ -16,7 +18,12 @@ return [
     'latest'                => 'أحدث القصص',
     'stories'               => 'قصة',
     'start_writing'         => 'ابدأ الكتابة',
+    'min_read'              => ':minutes دقيقة قراءة',
+    'min_read_short'        => 'دقيقة قراءة',
     'published_on'          => 'نُشر في :date',
+    'share_story'           => 'شارك هذه القصة',
+    'copy_link'             => 'نسخ الرابط',
+    'copied'                => 'تم النسخ!',
     'about_author'          => 'عن الكاتب',
     'no_bio'                => 'لم يضف هذا الكاتب نبذة بعد.',
     'back_to_articles'      => 'كل القصص',
@@ -53,9 +60,13 @@ return [
     'draft_saved'           => 'تم حفظ المسودة.',
     'updated_success'       => 'تم تحديث المقال.',
     'deleted_success'       => 'تم حذف المقال.',
+    'back_to_list'          => '→ العودة للمقالات',
+    'back_to_article'       => '→ العودة للمقال',
 
     // Footer
+    'footer_sections'       => 'الأقسام',
     'footer_rights'         => 'جميع الحقوق محفوظة.',
     'footer_made'           => 'صُنع بعناية في القاهرة.',
+    'language'              => 'اللغة',
 ];
 
