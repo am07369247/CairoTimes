@@ -70,7 +70,7 @@ Route::middleware('auth')->group(function () {
 
 });
 
-Route::middleware('admin')
+Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
