@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\ProfileController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\ArticleController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('welcome'))->name('home');
@@ -68,6 +69,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
 
+    // Auth-only article routes
+    Route::resource('articles', ArticleController::class)
+        ->except(['index', 'show']);
+
 });
 
 Route::middleware(['auth', 'admin'])
@@ -80,4 +85,7 @@ Route::middleware(['auth', 'admin'])
         Route::resource('tags', TagController::class)->except(['show']);
 });
 
+// Public article routes
+Route::resource('articles', ArticleController::class)
+    ->only(['index', 'show']);
 

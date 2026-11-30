@@ -1,0 +1,61 @@
+<?php
+
+return [
+    // Masthead & navigation
+    'title'                 => 'المقالات',
+    'subtitle'              => 'اقرأ آخر ما نشرته كايرو تايمز.',
+    'write'                 => 'اكتب مقالاً',
+    'all'                   => 'الكل',
+    'empty'                 => 'لا مقالات بعد. كن أول من يكتب!',
+    'nav_home'              => 'الرئيسية',
+    'nav_menu'              => 'القائمة',
+    'tagline'               => 'قصص وأفكار وأصوات مستقلة من القاهرة وما وراءها.',
+
+    // Public feed & article page
+    'featured'              => 'قصة مميزة',
+    'latest'                => 'أحدث القصص',
+    'stories'               => 'قصة',
+    'start_writing'         => 'ابدأ الكتابة',
+    'published_on'          => 'نُشر في :date',
+    'about_author'          => 'عن الكاتب',
+    'no_bio'                => 'لم يضف هذا الكاتب نبذة بعد.',
+    'back_to_articles'      => 'كل القصص',
+
+    // Create / edit
+    'create_title'          => 'اكتب مقالاً',
+    'create_subtitle'       => 'شارك قصتك مع قراء كايرو تايمز.',
+    'edit_title'            => 'تعديل المقال',
+    'field_title'           => 'العنوان',
+    'field_category'        => 'الفئة',
+    'field_status'          => 'الحالة',
+    'field_tags'            => 'الوسوم',
+    'field_content'         => 'المحتوى',
+    'no_category'           => 'بدون فئة',
+    'content_placeholder'   => 'اكتب مقالك هنا...',
+    'save'                  => 'حفظ',
+    'cancel'                => 'إلغاء',
+    'edit'                  => 'تعديل',
+    'delete'                => 'حذف',
+    'confirm_delete'        => 'حذف هذا المقال؟ لا يمكن التراجع.',
+    'editor_settings'       => 'إعدادات القصة',
+    'title_placeholder'     => 'أعطِ قصتك عنواناً…',
+    'words_label'           => 'كلمة',
+    'no_tags'               => 'لا توجد وسوم بعد.',
+    'editor_hint'           => 'تبقى المسودات خاصة. انشر عندما تصبح قصتك جاهزة للقراء.',
+    'danger_zone'           => 'منطقة الخطر',
+    'fix_errors'            => 'يرجى تصحيح ما يلي:',
+
+    // Statuses & messages
+    'status_draft'          => 'مسودة',
+    'status_published'      => 'منشور',
+    'status_archived'       => 'مؤرشف',
+    'published_success'     => 'تم نشر المقال بنجاح.',
+    'draft_saved'           => 'تم حفظ المسودة.',
+    'updated_success'       => 'تم تحديث المقال.',
+    'deleted_success'       => 'تم حذف المقال.',
+
+    // Footer
+    'footer_rights'         => 'جميع الحقوق محفوظة.',
+    'footer_made'           => 'صُنع بعناية في القاهرة.',
+];
+
