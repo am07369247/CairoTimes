@@ -2,7 +2,6 @@
 
 namespace App\Actions\Reaction;
 
-use App\Enums\ReactionType;
 use App\Models\Article;
 use App\Models\User;
 

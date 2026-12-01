@@ -8,6 +8,9 @@ use Tests\TestCase;
 
 class RegistrationTest extends TestCase
 {
+    
+    // $this refers to the current instance of your test class, which inherits from Laravel’s Tests\TestCase
+
     use RefreshDatabase;
 
     public function test_web_user_can_register(): void
