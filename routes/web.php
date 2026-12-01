@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\ReactionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('welcome'))->name('home');
@@ -78,6 +79,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/articles/{article}/comments', [CommentController::class, 'store'])->name('comments.store');
     Route::resource('comments', CommentController::class)
           ->only(['update', 'destroy']);
+
+    Route::post('/articles/{article}/react', [ReactionController::class, 'toggle'])->name('reactions.toggle');
+
 
 });
 

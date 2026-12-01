@@ -1,16 +1,14 @@
 
 @php
     $depth = $depth ?? 0;
-
-    $comment->loadMissing(['user', 'article', 'replies.user']);
-
-    $user = $comment->user;
+    $user  = $comment->user;
 
     $initials = mb_substr($user->firstname, 0, 1)
         . mb_substr($user->lastname, 0, 1);
 
     $editId = 'edit-' . $comment->id;
 @endphp
+
 
 <div @class([
     'rounded-xl border p-5 transition-colors',
@@ -143,14 +141,14 @@
 
     {{-- Nested replies --}}
     @if ($comment->replies->isNotEmpty())
-        <div class="ms-5 mt-5 space-y-4 border-s-2 border-amber-400/25 ps-5 sm:ms-12">
-            @foreach ($comment->replies as $reply)
-                @include('articles._comment', [
-                    'comment' => $reply,
-                    'depth' => $depth + 1,
-                ])
-            @endforeach
-        </div>
+    <div class="ms-5 mt-5 space-y-4 border-s-2 border-amber-400/25 ps-5 sm:ms-12">
+        @foreach ($comment->replies as $reply)
+            @include('articles._comment', [
+                'comment' => $reply,
+                'depth'   => $depth + 1,
+            ])
+        @endforeach
+    </div>
     @endif
 
 </div>

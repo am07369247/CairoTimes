@@ -143,6 +143,57 @@
             </div>
         </article>
 
+        {{-- ═══ REACTION BAR ═══ --}}
+        @php
+            $counts = $reactions['counts'];
+            $userReaction = $reactions['userReaction'];
+            $canReact = auth()->check() && auth()->user()->hasVerifiedEmail();
+        @endphp
+
+        <div class="mt-5 rounded-2xl border border-amber-400/15 bg-black/30 p-4 backdrop-blur">
+            <div class="flex flex-wrap items-center gap-2">
+                @foreach (\App\Enums\ReactionType::cases() as $type)
+                    @php $count = $counts[$type->value] ?? 0; @endphp
+
+                    @if ($canReact)
+                        <form method="POST" action="{{ route('reactions.toggle', $article) }}">
+                            @csrf
+                            <input type="hidden" name="type" value="{{ $type->value }}">
+
+                            <button type="submit"
+                                    @class([
+                                        'flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition',
+                                        'border-amber-400/50 bg-amber-400/15 text-amber-200' => $userReaction === $type,
+                                        'border-amber-400/15 bg-black/25 text-amber-100/60 hover:border-amber-400/40 hover:text-amber-100' => $userReaction !== $type,
+                                    ])
+                                    title="{{ $type->label() }}">
+                                <span class="text-base leading-none">{{ $type->emoji() }}</span>
+                                <span>{{ $count }}</span>
+                            </button>
+                        </form>
+                    @else
+                        <span class="flex items-center gap-2 rounded-full border border-amber-400/15 bg-black/25 px-3 py-1.5 text-sm text-amber-100/60"
+                              title="{{ $type->label() }}">
+                            <span class="text-base leading-none">{{ $type->emoji() }}</span>
+                            <span>{{ $count }}</span>
+                        </span>
+                    @endif
+                @endforeach
+            </div>
+
+            @guest
+                <p class="mt-3 text-xs text-amber-100/45">
+                    <a href="{{ route('login') }}" class="font-semibold text-amber-300 hover:underline">{{ __('auth.submit_login') }}</a>
+                    {{ __('reactions.login_to_react') }}
+                </p>
+            @endguest
+
+            @auth
+                @unless ($canReact)
+                    <p class="mt-3 text-xs text-amber-300/70">{{ __('reactions.verify_to_react') }}</p>
+                @endunless
+            @endauth
+        </div>
         {{-- ═══ ABOUT THE AUTHOR ═══ --}}
         <section class="mt-5 flex items-start gap-4 rounded-2xl border border-amber-400/15 bg-black/25 p-6 backdrop-blur">
 
@@ -184,13 +235,6 @@
                         {{ $article->comments()->count() }}
                     </span>
                 </div>
-
-                {{-- Flash message --}}
-                @if (session('status'))
-                    <div class="mb-5 rounded-xl border border-green-500/20 bg-green-900/20 p-3 text-sm text-green-300">
-                        {{ session('status') }}
-                    </div>
-                @endif
 
                 {{-- New comment --}}
                 @auth
@@ -255,10 +299,7 @@
                 @else
                     <div class="space-y-5">
                         @foreach ($article->comments as $comment)
-                            @include('articles._comment', [
-                                'comment' => $comment,
-                                'depth' => 0,
-                            ])
+                        @include('articles._comment', ['comment' => $comment, 'article' => $article])
                         @endforeach
                     </div>
                 @endif

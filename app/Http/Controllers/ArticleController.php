@@ -12,6 +12,7 @@ use App\Models\Tag;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use App\Actions\Reaction\GetArticleReactions;
 use Illuminate\Support\Facades\Gate;
 
 
@@ -43,14 +44,23 @@ class ArticleController extends Controller
         ]);
     }
 
-    public function show(Article $article): View
+    public function show(Article $article, GetArticleReactions $getReactions): View
     {
-        // In Laravel 11+ authorize is not enough it should be called from Gate Facade class.
         Gate::authorize('view', $article);
-        // $article->load(...) is eager loading on an already-fetched model instance.
-        $article->load(['author', 'category', 'tags']);
 
-        return view('articles.show', ['article' => $article]);
+        $article->load([
+            'author',
+            'category',
+            'tags',
+            'comments' => fn ($q) => $q->whereNull('parent_id')->latest(),
+            'comments.user',
+            'comments.replies.user',
+        ]);
+
+        return view('articles.show', [
+            'article'   => $article,
+            'reactions' => $getReactions->execute($article, auth()->user()),
+        ]);
     }
 
     public function create(): View

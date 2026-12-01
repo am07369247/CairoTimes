@@ -10,7 +10,7 @@ class StoreCommentRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->hasVerifiedEmail();
+        return $this->user()->can('create', Comment::class);
     }
 
     public function rules(): array
