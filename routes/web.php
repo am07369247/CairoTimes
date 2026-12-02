@@ -14,6 +14,8 @@ use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ReactionController;
 use App\Http\Controllers\BookmarkController;
 use App\Http\Controllers\BookmarkGroupController;
+use App\Http\Controllers\FollowController;
+
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('welcome'))->name('home');
@@ -94,6 +96,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/articles/{article:slug}/bookmark', [BookmarkController::class, 'toggle'])->name('bookmarks.toggle');
     Route::patch('/bookmarks/{bookmark}/move', [BookmarkController::class, 'move'])->name('bookmarks.move');
     Route::delete('/bookmarks/{bookmark}', [BookmarkController::class, 'destroy'])->name('bookmarks.destroy');
+
+    // follow routes
+    Route::post('/users/{user}/follow', [FollowController::class, 'toggle'])->name('follows.toggle');
+
 
 
 });

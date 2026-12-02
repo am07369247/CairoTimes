@@ -66,7 +66,12 @@
                         <div class="flex items-center gap-3">
                             <span class="grid h-8 w-8 place-items-center rounded-full border border-amber-400/40 bg-red-900/70 text-[11px] font-bold text-amber-300">{{ $initials($featured->author) }}</span>
                             <div>
-                                <p class="font-semibold text-amber-100">{{ $featured->author->firstname }} {{ $featured->author->lastname }}</p>
+                               <div class="flex items-center gap-2 flex-wrap">
+                                    <p class="font-semibold text-amber-100">
+                                        {{ $featured->author->firstname }} {{ $featured->author->lastname }}
+                                    </p>
+                                    <x-follow-button :user="$featured->author" />
+                                </div>
                                 <p class="text-amber-100/40">{{ $featured->created_at->format('M d, Y') }}</p>
                             </div>
                         </div>

@@ -306,9 +306,12 @@
                     {{ __('articles.about_author') }}
                 </p>
 
-                <h2 class="mt-0.5 font-display text-xl font-bold text-amber-100">
-                    {{ $article->author->firstname }} {{ $article->author->lastname }}
-                </h2>
+                <div class="flex items-center gap-3 flex-wrap">
+                    <h2 class="mt-0.5 font-display text-xl font-bold text-amber-100">
+                        {{ $article->author->firstname }} {{ $article->author->lastname }}
+                    </h2>
+                    <x-follow-button :user="$article->author" />
+                </div>
 
                 <p class="mt-1.5 text-sm leading-7 text-amber-100/55">
                     {{ $article->author->bio ?: __('articles.no_bio') }}
