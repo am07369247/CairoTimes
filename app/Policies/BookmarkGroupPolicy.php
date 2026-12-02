@@ -7,6 +7,10 @@ use App\Models\User;
 
 class BookmarkGroupPolicy
 {
+    public function viewAny(User $user): bool
+    {
+        return $user->hasVerifiedEmail();
+    }
 
     public function view(User $user, BookmarkGroup $group): bool
     {

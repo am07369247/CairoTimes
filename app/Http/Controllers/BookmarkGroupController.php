@@ -17,6 +17,8 @@ class BookmarkGroupController extends Controller
 {
     public function index(Request $request): View
     {
+        Gate::authorize('viewAny', BookmarkGroup::class);
+        
         $groups = $request->user()
             ->bookmarkGroups()
             ->withCount('bookmarks')

@@ -8,6 +8,7 @@ use App\Models\User;
 class BookmarkPolicy
 {
 
+
     public function view(User $user, Bookmark $bookmark): bool
     {
         return $user->id === $bookmark->user_id;
