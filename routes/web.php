@@ -12,6 +12,8 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ReactionController;
+use App\Http\Controllers\BookmarkController;
+use App\Http\Controllers\BookmarkGroupController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('welcome'))->name('home');
@@ -80,7 +82,16 @@ Route::middleware('auth')->group(function () {
     Route::resource('comments', CommentController::class)
           ->only(['update', 'destroy']);
 
+    // reactions routes
     Route::post('/articles/{article}/react', [ReactionController::class, 'toggle'])->name('reactions.toggle');
+
+    // bookmarks routes
+
+    Route::resource('bookmark-groups', BookmarkGroupController::class);
+
+    Route::post('/articles/{article:slug}/bookmark', [BookmarkController::class, 'toggle'])->name('bookmarks.toggle');
+    Route::patch('/bookmarks/{bookmark}/move', [BookmarkController::class, 'move'])->name('bookmarks.move');
+    Route::delete('/bookmarks/{bookmark}', [BookmarkController::class, 'destroy'])->name('bookmarks.destroy');
 
 
 });

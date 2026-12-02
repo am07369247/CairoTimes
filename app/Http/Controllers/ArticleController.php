@@ -57,9 +57,21 @@ class ArticleController extends Controller
             'comments.replies.user',
         ]);
 
+        $user = auth()->user();
+        // $bookmarkGroups: Fetches the user's bookmark folders sorted alphabetically by name (or an empty collection collect() for guests) so the UI can show a group dropdown.
+        $bookmarkGroups = $user
+            ? $user->bookmarkGroups()->orderBy('name')->get()
+            : collect();
+
+        $bookmark = $user
+            ? $user->bookmarks()->with('group')->where('article_id', $article->id)->first()
+            : null;
+
         return view('articles.show', [
-            'article'   => $article,
-            'reactions' => $getReactions->execute($article, auth()->user()),
+            'article'        => $article,
+            'reactions'      => $getReactions->execute($article, $user),
+            'bookmarkGroups' => $bookmarkGroups,
+            'bookmark'       => $bookmark,
         ]);
     }
 

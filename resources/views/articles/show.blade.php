@@ -194,6 +194,106 @@
                 @endunless
             @endauth
         </div>
+
+        {{-- ═══ BOOKMARK BAR ═══ --}}
+        @auth
+            @if (auth()->user()->hasVerifiedEmail())
+                <div class="mt-4 overflow-hidden rounded-2xl border border-amber-400/15 bg-gradient-to-br from-red-950/40 via-black/30 to-black/40 shadow-lg shadow-black/30 backdrop-blur">
+                    <div class="h-px bg-gradient-to-r from-transparent via-amber-400/40 to-transparent"></div>
+
+                    <div class="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div class="flex items-center gap-3">
+                            <span @class([
+                                'grid h-10 w-10 shrink-0 place-items-center rounded-xl border',
+                                'border-amber-400/50 bg-amber-400/15 text-amber-300' => $bookmark,
+                                'border-amber-400/15 bg-black/30 text-amber-100/35' => ! $bookmark,
+                            ])>
+                                <svg class="h-5 w-5" fill="{{ $bookmark ? 'currentColor' : 'none' }}" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                                </svg>
+                            </span>
+
+                            <div>
+                                <p class="text-sm font-semibold text-amber-100">
+                                    {{ $bookmark ? __('bookmarks.saved') : __('bookmarks.save') }}
+                                </p>
+                                <p class="mt-0.5 text-xs text-amber-100/45">
+                                    @if ($bookmark)
+                                        {{ $bookmark->group?->name ?? __('bookmarks.uncategorized') }}
+                                    @else
+                                        {{ __('bookmarks.subtitle') }}
+                                    @endif
+                                </p>
+                            </div>
+                        </div>
+
+                        @if ($bookmark)
+                            <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+                                <form method="POST" action="{{ route('bookmarks.move', $bookmark) }}" class="flex flex-col gap-2 sm:flex-row sm:items-center">
+                                    @csrf
+                                    @method('PATCH')
+
+                                    <select name="bookmark_group_id"
+                                            aria-label="{{ __('bookmarks.group_name') }}"
+                                            class="w-full rounded-lg border border-amber-400/20 bg-[#160706] px-3 py-2 text-sm text-amber-100 focus:border-amber-400/50 focus:outline-none focus:ring-2 focus:ring-amber-400/10 sm:w-44">
+                                        <option value="">{{ __('bookmarks.uncategorized') }}</option>
+                                        @foreach ($bookmarkGroups as $group)
+                                            <option value="{{ $group->id }}" @selected($bookmark->bookmark_group_id == $group->id)>
+                                                {{ $group->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+
+                                    <button type="submit"
+                                            class="rounded-lg border border-amber-400/25 bg-amber-400/10 px-4 py-2 text-xs font-bold text-amber-200 transition hover:border-amber-400/50 hover:bg-amber-400/15">
+                                        {{ __('bookmarks.move') }}
+                                    </button>
+                                </form>
+
+                                <form method="POST" action="{{ route('bookmarks.destroy', $bookmark) }}">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit"
+                                            class="w-full rounded-lg border border-red-400/20 bg-red-950/30 px-4 py-2 text-xs font-bold text-red-200/75 transition hover:border-red-400/40 hover:bg-red-900/40 hover:text-red-100 sm:w-auto">
+                                        {{ __('bookmarks.remove') }}
+                                    </button>
+                                </form>
+                            </div>
+                        @else
+                            <form method="POST" action="{{ route('bookmarks.toggle', $article) }}" class="flex flex-col gap-2 sm:flex-row sm:items-center">
+                                @csrf
+
+                                <select name="bookmark_group_id"
+                                        aria-label="{{ __('bookmarks.group_name') }}"
+                                        class="w-full rounded-lg border border-amber-400/20 bg-[#160706] px-3 py-2 text-sm text-amber-100 focus:border-amber-400/50 focus:outline-none focus:ring-2 focus:ring-amber-400/10 sm:w-48">
+                                    <option value="">{{ __('bookmarks.uncategorized') }}</option>
+                                    @foreach ($bookmarkGroups as $group)
+                                        <option value="{{ $group->id }}">{{ $group->name }}</option>
+                                    @endforeach
+                                </select>
+
+                                <button type="submit"
+                                        class="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-amber-500 to-amber-400 px-4 py-2 text-sm font-bold text-red-950 shadow-md shadow-amber-950/30 transition hover:from-amber-400 hover:to-amber-300">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                                    </svg>
+                                    {{ __('bookmarks.save') }}
+                                </button>
+                            </form>
+                        @endif
+                    </div>
+
+                    @unless ($bookmark)
+                        <div class="border-t border-amber-400/10 px-4 py-2.5 text-xs text-amber-100/40">
+                            <a href="{{ route('bookmark-groups.create') }}" class="font-semibold text-amber-300/80 transition hover:text-amber-200">
+                                + {{ __('bookmarks.new_group') }}
+                            </a>
+                        </div>
+                    @endunless
+                </div>
+            @endif
+        @endauth
+
         {{-- ═══ ABOUT THE AUTHOR ═══ --}}
         <section class="mt-5 flex items-start gap-4 rounded-2xl border border-amber-400/15 bg-black/25 p-6 backdrop-blur">
 
@@ -235,7 +335,6 @@
                         {{ $article->comments()->count() }}
                     </span>
                 </div>
-
                 {{-- New comment --}}
                 @auth
                     @if (auth()->user()->hasVerifiedEmail())

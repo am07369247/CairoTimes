@@ -66,6 +66,26 @@
                 <span class="text-lg group-hover:translate-x-1 transition duration-300">→</span>
             </a>
 
+                        <a href="{{ route('bookmark-groups.index') }}"
+               class="group inline-flex items-center gap-3 px-7 py-4 rounded-xl
+                      bg-gradient-to-r from-amber-400 to-yellow-500
+                      text-zinc-950 font-bold
+                      shadow-lg shadow-amber-500/20
+                      hover:shadow-amber-400/40 hover:-translate-y-1
+                      transition duration-300">
+
+                <svg class="w-5 h-5 group-hover:rotate-12 transition duration-300"
+                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                </svg>
+
+                {{ __('bookmarks.title') }}
+
+                <span class="text-lg group-hover:translate-x-1 transition duration-300">→</span>
+            </a>
+
             <a href="{{ route('profile.show') }}"
                class="group inline-flex items-center gap-3 px-7 py-4 rounded-xl
                       bg-gradient-to-r from-amber-400 to-yellow-500
