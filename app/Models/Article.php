@@ -13,8 +13,9 @@ class Article extends Model
         'user_id', 'category_id', 'title', 'slug', 'content', 'status',
     ];
 
+
     // By default, every Eloquent model returns 'id'. Overriding it to return 'slug' switches your URLs from /articles/1 to /articles/my-first-article.
-    
+
     public function getRouteKeyName(): string
     {
         return 'slug';

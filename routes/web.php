@@ -15,6 +15,7 @@ use App\Http\Controllers\ReactionController;
 use App\Http\Controllers\BookmarkController;
 use App\Http\Controllers\BookmarkGroupController;
 use App\Http\Controllers\FollowController;
+use App\Http\Controllers\FeedController;
 
 use Illuminate\Support\Facades\Route;
 
@@ -53,6 +54,7 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
+
     Route::post('/logout', LogoutController::class)->name('logout');
 
     // Email Verification
@@ -100,7 +102,9 @@ Route::middleware('auth')->group(function () {
     // follow routes
     Route::post('/users/{user}/follow', [FollowController::class, 'toggle'])->name('follows.toggle');
 
-
+   // feed routes
+   Route::get('/feed', [FeedController::class, 'forYou'])->name('feed.foryou');
+   Route::get('/feed/following', [FeedController::class, 'following'])->name('feed.following');
 
 });
 
