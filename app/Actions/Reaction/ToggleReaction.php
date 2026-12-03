@@ -6,6 +6,7 @@ use App\Enums\ReactionType;
 use App\Models\Article;
 use App\Models\Reaction;
 use App\Models\User;
+use App\Notifications\NewReactionNotification;
 
 class ToggleReaction
 {
@@ -24,14 +25,22 @@ class ToggleReaction
         // Different type → update
         if ($existing) {
             $existing->update(['type' => $type]);
-            return $existing->fresh();
+            $reaction = $existing->fresh();
+        }
+        // No reaction → create
+        else {
+            $reaction = Reaction::create([
+                'user_id'    => $user->id,
+                'article_id' => $article->id,
+                'type'       => $type,
+            ]);
         }
 
-        // No reaction → create
-        return Reaction::create([
-            'user_id'    => $user->id,
-            'article_id' => $article->id,
-            'type'       => $type,
-        ]);
+        // Notify article author — unless they reacted to their own article
+        if ($article->user_id !== $user->id) {
+            $article->author->notify(new NewReactionNotification($reaction));
+        }
+
+        return $reaction;
     }
 }

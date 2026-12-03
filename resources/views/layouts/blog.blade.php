@@ -32,6 +32,9 @@
     </style>
 </head>
 <body class="relative min-h-screen bg-[#0a0503] text-amber-100 antialiased">
+    
+    <x-notification-toast />
+
     <div class="pointer-events-none fixed inset-0 overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-b from-[#1a0705] via-[#2a0b08] to-[#3b0f0a]"></div>
         <div class="absolute left-1/2 top-1/2 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full" style="background: radial-gradient(circle, rgba(249,115,22,0.18) 0%, rgba(185,28,28,0.10) 35%, transparent 70%);"></div>

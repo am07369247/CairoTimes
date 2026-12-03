@@ -1,10 +1,6 @@
 <!DOCTYPE html>
 
 <html lang="{{ app()->getLocale() }}"
-     {{--
-     If the current language is ar, use rtl (Right to Left).
-     Otherwise, use ltr (Left to Right).
-     --}}
       dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="utf-8">
@@ -12,10 +8,13 @@
     <title>@yield('title', config('app.name'))</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=cairo:400,600,700,900|cinzel:600,700,900" rel="stylesheet">
 
     <style>
+        [x-cloak] { display: none !important; }
+
         body { font-family: 'Cairo', system-ui, sans-serif; }
         .font-display { font-family: 'Cinzel', serif; letter-spacing: 0.02em; }
 
@@ -59,6 +58,9 @@
     </style>
 </head>
 <body class="min-h-screen relative bg-[#0a0503] text-gray-900 antialiased">
+
+    {{-- ═══ NOTIFICATION TOASTS (top, 10 seconds) ═══ --}}
+    <x-notification-toast />
 
     {{-- ═══ DECORATION WRAPPER ═══ --}}
     <div class="fixed inset-0 overflow-hidden pointer-events-none">
@@ -161,7 +163,7 @@
     </div>
 
     {{-- Language switcher --}}
-    <div class="fixed bottom-4 right-4 z-20 flex gap-2 text-xs">
+    <div class="fixed bottom-4 end-4 z-20 flex gap-2 text-xs">
         @foreach (config('app.available_locales') as $code => $name)
             <a href="?lang={{ $code }}"
                @class([

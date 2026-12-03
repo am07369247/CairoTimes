@@ -16,6 +16,7 @@ use App\Http\Controllers\BookmarkController;
 use App\Http\Controllers\BookmarkGroupController;
 use App\Http\Controllers\FollowController;
 use App\Http\Controllers\FeedController;
+use App\Http\Controllers\NotificationController;
 
 use Illuminate\Support\Facades\Route;
 
@@ -105,6 +106,12 @@ Route::middleware('auth')->group(function () {
    // feed routes
    Route::get('/feed', [FeedController::class, 'forYou'])->name('feed.foryou');
    Route::get('/feed/following', [FeedController::class, 'following'])->name('feed.following');
+
+    // notifications routes
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::get('/notifications/dropdown', [NotificationController::class, 'dropdown'])->name('notifications.dropdown');
+    Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.read-all');
 
 });
 
