@@ -16,7 +16,11 @@
             </div>
 
             <span class="shrink-0 rounded-full border border-amber-400/15 bg-black/25 px-3 py-1 text-[10px] font-bold text-amber-200/50">
-                {{ $followingArticles->count() }} {{ __('articles.stories') }}
+                @if ($followingArticles->hasPages())
+                    <div class="mt-6">
+                        {{ $followingArticles->links() }}
+                    </div>
+                @endif
             </span>
         </div>
 

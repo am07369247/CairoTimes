@@ -13,6 +13,8 @@ class FeedController extends Controller
     {
         $user = auth()->user();
 
+        abort_unless($user->hasVerifiedEmail(), 403);
+
         $latestArticles = Article::where('status', 'published')
             ->with(['author', 'category'])
             ->withCount(['comments', 'reactions', 'bookmarks'])
@@ -31,19 +33,18 @@ class FeedController extends Controller
     {
         $user = auth()->user();
 
+        abort_unless($user->hasVerifiedEmail(), 403);
+
         $followingIds = $user->following()
             ->pluck('users.id')
             ->toArray();
 
-        $followingArticles = ! empty($followingIds)
-            ? Article::where('status', 'published')
-                ->whereIn('user_id', $followingIds)
-                ->with(['author', 'category'])
-                //withCount() tells Eloquent : Don’t load the related rows. Just add a {relation}_count column to each result.
-                ->withCount(['comments', 'reactions', 'bookmarks'])
-                ->latest()
-                ->get()
-            : collect();
+        $followingArticles = Article::where('status', 'published')
+            ->whereIn('user_id', $followingIds)
+            ->with(['author', 'category'])
+            ->withCount(['comments', 'reactions', 'bookmarks'])
+            ->latest()
+            ->paginate(12);
 
         return view('feed.following', [
             'followingArticles' => $followingArticles,
@@ -67,6 +68,7 @@ class FeedController extends Controller
     private function topArticles(): Collection
     {
         return Article::where('status', 'published')
+            ->whereHas('reactions')
             ->withCount(['reactions', 'comments'])
             ->orderByDesc('reactions_count')
             ->with(['author', 'category'])

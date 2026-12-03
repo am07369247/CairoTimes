@@ -275,7 +275,7 @@
             @if ($topArticles->isNotEmpty())
                 <section class="overflow-hidden rounded-2xl border border-amber-400/15 bg-black/30 backdrop-blur">
                     <div class="border-b border-amber-400/10 px-4 py-3">
-                        <h2 class="font-display text-sm font-bold text-amber-100">{{ __('feed.trending') }}</h2>
+                        <h2 class="font-display text-sm font-bold text-amber-100">{{ __('feed.top_articles') }}</h2>
                     </div>
 
                     <div class="divide-y divide-amber-400/10">
