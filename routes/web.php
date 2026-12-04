@@ -17,6 +17,7 @@ use App\Http\Controllers\BookmarkGroupController;
 use App\Http\Controllers\FollowController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\AuthorsController;
 
 use Illuminate\Support\Facades\Route;
 
@@ -128,4 +129,10 @@ Route::middleware(['auth', 'admin'])
 // Public article routes
 Route::resource('articles', ArticleController::class)
     ->only(['index', 'show']);
+
+ // authors routes
+Route::resource('authors', AuthorsController::class)
+    ->only(['index', 'show']);
+Route::get('/authors/{author:username}/articles', [AuthorsController::class, 'articles'])->name('authors.articles');
+
 

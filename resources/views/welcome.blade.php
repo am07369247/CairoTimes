@@ -46,6 +46,25 @@
 
         {{-- Primary Navigation & Admin Dashboard --}}
         <div class="mb-5 flex flex-wrap items-center justify-center gap-4">
+            {{-- Feed --}}
+            <a href="{{ route('feed.foryou') }}"
+            class="group inline-flex items-center gap-3 px-7 py-4 rounded-xl
+                    bg-gradient-to-r from-amber-400 to-yellow-500
+                    text-zinc-950 font-bold
+                    shadow-lg shadow-amber-500/20
+                    hover:shadow-amber-400/40 hover:-translate-y-1
+                    transition duration-300">
+
+                <svg class="w-5 h-5 group-hover:rotate-12 transition duration-300"
+                    fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+
+                {{ __('feed.for_you') }}
+
+                <span class="text-lg group-hover:translate-x-1 transition duration-300">→</span>
+            </a>
+
             <a href="{{ route('articles.index') }}"
                class="group inline-flex items-center gap-3 px-7 py-4 rounded-xl
                       bg-gradient-to-r from-amber-400 to-yellow-500
@@ -66,7 +85,57 @@
                 <span class="text-lg group-hover:translate-x-1 transition duration-300">→</span>
             </a>
 
-                        <a href="{{ route('bookmark-groups.index') }}"
+            {{-- Authors --}}
+            <a href="{{ route('authors.index') }}"
+            class="group inline-flex items-center gap-3 px-7 py-4 rounded-xl
+                    bg-gradient-to-r from-amber-400 to-yellow-500
+                    text-zinc-950 font-bold
+                    shadow-lg shadow-amber-500/20
+                    hover:shadow-amber-400/40 hover:-translate-y-1
+                    transition duration-300">
+
+                <svg class="w-5 h-5 group-hover:rotate-12 transition duration-300"
+                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+
+                {{ __('authors.title') }}
+
+                <span class="text-lg group-hover:translate-x-1 transition duration-300">→</span>
+            </a>
+
+            {{-- Notifications --}}
+            <a href="{{ route('notifications.index') }}"
+            class="group inline-flex items-center gap-3 px-7 py-4 rounded-xl
+                    bg-gradient-to-r from-amber-400 to-yellow-500
+                    text-zinc-950 font-bold
+                    shadow-lg shadow-amber-500/20
+                    hover:shadow-amber-400/40 hover:-translate-y-1
+                    transition duration-300">
+
+                <div class="relative">
+                    <svg class="w-5 h-5 group-hover:rotate-12 transition duration-300"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                    </svg>
+                    @php $unreadCount = auth()->user()->unreadNotifications()->count(); @endphp
+                    @if ($unreadCount > 0)
+                        <span class="absolute -top-2 -end-2 bg-red-600 text-white text-[9px] font-bold rounded-full min-w-[16px] h-[16px] flex items-center justify-center px-1">
+                            {{ $unreadCount > 99 ? '99+' : $unreadCount }}
+                        </span>
+                    @endif
+                </div>
+
+                {{ __('notifications.title') }}
+
+                <span class="text-lg group-hover:translate-x-1 transition duration-300">→</span>
+            </a>
+
+            {{-- Bookmarks --}}
+
+            <a href="{{ route('bookmark-groups.index') }}"
                class="group inline-flex items-center gap-3 px-7 py-4 rounded-xl
                       bg-gradient-to-r from-amber-400 to-yellow-500
                       text-zinc-950 font-bold
@@ -85,6 +154,8 @@
 
                 <span class="text-lg group-hover:translate-x-1 transition duration-300">→</span>
             </a>
+
+            {{-- Profile --}}
 
             <a href="{{ route('profile.show') }}"
                class="group inline-flex items-center gap-3 px-7 py-4 rounded-xl
@@ -105,6 +176,8 @@
 
                 <span class="text-lg group-hover:translate-x-1 transition duration-300">→</span>
             </a>
+
+            {{-- Admin Dashboard --}}
 
             @if (auth()->user()->role === 'admin')
                 <a href="{{ route('admin.dashboard') }}"

@@ -40,6 +40,14 @@ class User extends Authenticatable
         'password' => 'hashed'
     ];
 
+    // By default, every Eloquent model returns 'id'. Overriding it to return 'username' switches your URLs from /users/1 to /users/johndoe, which is more user-friendly and SEO-friendly.
+
+    public function getRouteKeyName(): string
+    {
+        return 'username';
+    }
+
+
     // --- Relationships ---
 
     public function articles()
