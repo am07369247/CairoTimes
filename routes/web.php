@@ -18,6 +18,8 @@ use App\Http\Controllers\FollowController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\AuthorsController;
+use App\Http\Controllers\MediaController;
+
 
 use Illuminate\Support\Facades\Route;
 
@@ -113,6 +115,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/notifications/dropdown', [NotificationController::class, 'dropdown'])->name('notifications.dropdown');
     Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
     Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.read-all');
+
+    // media upload route
+    Route::post('/media/upload', [MediaController::class, 'upload'])->name('media.upload');
+    Route::delete('/media/{media}', [MediaController::class, 'destroy'])->name('media.destroy');
 
 });
 

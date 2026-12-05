@@ -7,7 +7,6 @@
 @section('content')
     @php
         $plain = trim(strip_tags($article->content));
-        $paragraphs = array_filter(preg_split('/\n\s*\n/', $plain), fn ($p) => trim($p) !== '');
         $firstSentence = preg_split('/(?<=[.!?؟])\s+/u', $plain)[0] ?? '';
         $initials = mb_substr($article->author->firstname, 0, 1) . mb_substr($article->author->lastname, 0, 1);
     @endphp
@@ -115,17 +114,8 @@
                 </header>
 
                 {{-- Article content --}}
-                <div id="article-body" class="article-body mt-8">
-                    @foreach ($paragraphs as $paragraph)
-                        {{--
-                            preventing XSS attacks!!!
-
-                            - e() escapes & < > " '.
-                            - nl2br() adds only <br> tags.
-                            - {!! ... !!} — Prints the resulting string raw into the Blade template so the browser renders the <br> tags instead of showing literal <br> text.
-                        --}}
-                        <p>{!! nl2br(e(trim($paragraph))) !!}</p>
-                    @endforeach
+                <div id="article-body" class="article-body mt-8 space-y-4">
+                    {!! $renderedContent !!}
                 </div>
 
                 {{-- Article tags --}}

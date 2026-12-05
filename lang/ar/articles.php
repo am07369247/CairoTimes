@@ -51,6 +51,8 @@ return [
     'editor_hint'           => 'تبقى المسودات خاصة. انشر عندما تصبح قصتك جاهزة للقراء.',
     'danger_zone'           => 'منطقة الخطر',
     'fix_errors'            => 'يرجى تصحيح ما يلي:',
+    'field_media' => 'الوسائط',
+    'marker_hint' => 'استخدم علامات [[media:id]] لتحديد موضع الوسائط.',
 
     // Statuses & messages
     'status_draft'          => 'مسودة',

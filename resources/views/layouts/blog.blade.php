@@ -29,10 +29,27 @@
             .star, .drift, .slow-rotate, .shimmer::before { animation: none !important; }
             .fade-up { animation: none; opacity: 1; transform: none; }
         }
+
+        .article-body img {
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            max-width: 100%;
+            height: auto;
+        }
+        .article-body video,
+        .article-body audio {
+            border-radius: 0.75rem;
+            max-width: 100%;
+        }
+        .article-body p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+        
     </style>
 </head>
 <body class="relative min-h-screen bg-[#0a0503] text-amber-100 antialiased">
-    
+
     <x-notification-toast />
 
     <div class="pointer-events-none fixed inset-0 overflow-hidden">

@@ -51,6 +51,8 @@ return [
     'editor_hint'           => 'Drafts stay private. Publish when your story is ready for readers.',
     'danger_zone'           => 'Danger zone',
     'fix_errors'            => 'Please fix the following:',
+    'field_media' => 'Media',
+    'marker_hint' => 'Use [[media:id]] markers to position media.',
 
     // Statuses & messages
     'status_draft'          => 'Draft',

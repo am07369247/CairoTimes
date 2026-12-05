@@ -8,11 +8,13 @@ use App\Http\Requests\Article\StoreArticleRequest;
 use App\Http\Requests\Article\UpdateArticleRequest;
 use App\Models\Article;
 use App\Models\Category;
+use App\Models\Media;
 use App\Models\Tag;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use App\Actions\Reaction\GetArticleReactions;
+use App\Actions\Article\RenderArticleContent;
 use Illuminate\Support\Facades\Gate;
 
 
@@ -44,7 +46,7 @@ class ArticleController extends Controller
         ]);
     }
 
-    public function show(Article $article, GetArticleReactions $getReactions): View
+    public function show(Article $article, GetArticleReactions $getReactions, RenderArticleContent $renderContent): View
     {
         Gate::authorize('view', $article);
 
@@ -72,6 +74,7 @@ class ArticleController extends Controller
             'reactions'      => $getReactions->execute($article, $user),
             'bookmarkGroups' => $bookmarkGroups,
             'bookmark'       => $bookmark,
+            'renderedContent' => $renderContent->execute($article),
         ]);
     }
 
@@ -99,11 +102,13 @@ class ArticleController extends Controller
     public function edit(Article $article): View
     {
         Gate::authorize('update', $article);
+        preg_match_all('/\[\[media:(\d+)\]\]/', $article->content ?? '', $matches);
 
         return view('articles.edit', [
             'article'    => $article->load('tags'),
             'categories' => Category::orderBy('name')->get(),
             'tags'       => Tag::orderBy('name')->get(),
+            'articleMedia' => Media::whereIn('id', $matches[1] ?? [])->get(),
         ]);
     }
 

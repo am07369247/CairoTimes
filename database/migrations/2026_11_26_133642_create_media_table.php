@@ -13,14 +13,17 @@ return new class extends Migration
     {
          Schema::create('media', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('article_id')->constrained()->cascadeOnDelete();
+            // Change to nullable — uploads happen before article exists:
+            $table->foreignId('article_id')->nullable()->constrained('articles')->onDelete('cascade');
+            $table->unsignedInteger('position')->default(0);
+
             $table->enum('type', ['image', 'video', 'audio']);
 
             // public	storage/app/public/ (served via symlink)
             // local	storage/app/ (private, not web-accessible)
             // s3	AWS S3 bucket
             // r2	Cloudflare R2
-            
+
             $table->string('disk', 50)->default('public');
             $table->string('path');
             $table->string('original_name')->nullable();
