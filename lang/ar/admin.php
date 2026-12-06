@@ -17,6 +17,8 @@ return [
     'nav_back_home'       => 'العودة للموقع',
     'nav_section_main'    => 'الرئيسية',
     'nav_articles'       => 'المقالات',
+    'nav_users' => 'المستخدمون',
+
 
     // Stats
     'stat_users'          => 'المستخدمون',
@@ -70,6 +72,22 @@ return [
     'filter'             => 'تصفية',
     'confirm_delete_article' => 'حذف هذا المقال؟ ستُزال جميع الوسائط والتعليقات.',
     'article_deleted'    => 'تم حذف المقال.',
+
+
+    // Users
+    'users_title'        => 'المستخدمون',
+    'users_subtitle'     => 'إدارة جميع المستخدمين المسجلين.',
+    'search_users'       => 'ابحث بالاسم أو البريد أو اسم المستخدم...',
+    'all_roles'          => 'جميع الأدوار',
+    'status_active'      => 'نشط',
+    'status_suspended'   => 'موقوف',
+    'role_updated'       => 'تم تحديث الدور.',
+    'status_updated'     => 'تم تحديث الحالة.',
+    'no_users'           => 'لا مستخدمين.',
+    'articles_label'     => 'مقالات',
+    'comments_label'     => 'تعليقات',
+    'view_profile'  => 'عرض الملف',
+    'view_articles' => 'عرض المقالات',
 
     // Shared actions
     'articles'                => 'مقالات',

@@ -16,6 +16,8 @@ return [
     'nav_back_home'       => 'Back to site',
     'nav_section_main'    => 'Main',
     'nav_articles'       => 'Articles',
+    'nav_users' => 'Users',
+
 
 
     // Stats
@@ -70,6 +72,22 @@ return [
     'filter'             => 'Filter',
     'confirm_delete_article' => 'Delete this article? All media and comments will be removed.',
     'article_deleted'    => 'Article deleted.',
+
+
+    // Users
+    'users_title'        => 'Users',
+    'users_subtitle'     => 'Manage all registered users.',
+    'search_users'       => 'Search by name, email, or username...',
+    'all_roles'          => 'All roles',
+    'status_active'      => 'Active',
+    'status_suspended'   => 'Suspended',
+    'role_updated'       => 'Role updated.',
+    'status_updated'     => 'Status updated.',
+    'no_users'           => 'No users found.',
+    'articles_label'     => 'articles',
+    'comments_label'     => 'comments',
+    'view_profile'  => 'View Profile',
+    'view_articles' => 'View Articles',
 
 
     // Shared actions

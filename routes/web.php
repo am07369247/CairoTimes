@@ -6,9 +6,6 @@ use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ProfileController;
-use App\Http\Controllers\Admin\CategoryController;
-use App\Http\Controllers\Admin\TagController;
-use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ReactionController;
@@ -20,6 +17,11 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\AuthorsController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\TagController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\UserController;
+
 
 
 
@@ -131,8 +133,14 @@ Route::middleware(['auth', 'admin'])
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
         Route::resource('categories', CategoryController::class)->except(['show']);
+        
         Route::resource('tags', TagController::class)->except(['show']);
+
         Route::resource('articles', AdminArticleController::class)->only(['index', 'destroy']);
+
+        Route::get('/users', [UserController::class, 'index'])->name('users.index');
+        Route::patch('/users/{user}/role', [UserController::class, 'updateRole'])->name('users.role');
+        Route::patch('/users/{user}/status', [UserController::class, 'updateStatus'])->name('users.status');
 });
 
 // Public article routes

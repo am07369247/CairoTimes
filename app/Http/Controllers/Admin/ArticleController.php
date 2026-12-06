@@ -21,9 +21,10 @@ class ArticleController extends Controller
         $this->applyFilters($query, $request);
 
         return view('admin.articles.index', [
+            // withQueryString() is used to keep the query parameters in the pagination links
             'articles'   => $query->paginate(25)->withQueryString(),
             'categories' => Category::orderBy('name')->get(),
-            'tags'       => Tag::orderBy('name')->get(),  
+            'tags'       => Tag::orderBy('name')->get(),
             'authors'    => User::whereHas('articles')->orderBy('firstname')->get(['id', 'firstname', 'lastname']),
         ]);
     }
