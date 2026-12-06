@@ -9,12 +9,14 @@ return [
     'overview'            => 'نظرة عامة',
     'live_status'         => 'مباشر',
 
+
     // Nav
     'nav_dashboard'       => 'لوحة التحكم',
     'nav_categories'      => 'الفئات',
     'nav_tags'            => 'الوسوم',
     'nav_back_home'       => 'العودة للموقع',
     'nav_section_main'    => 'الرئيسية',
+    'nav_articles'       => 'المقالات',
 
     // Stats
     'stat_users'          => 'المستخدمون',
@@ -54,6 +56,20 @@ return [
     'new_tag'                 => 'وسم جديد',
     'edit_tag'                => 'تعديل الوسم',
     'tag_name'                => 'الاسم',
+
+    // Articles
+    'articles_title'     => 'المقالات',
+    'articles_subtitle'  => 'إدارة جميع المقالات في كايرو تايمز.',
+    'search_articles'    => 'ابحث بالعنوان...',
+    'all_status'         => 'جميع الحالات',
+    'all_categories'     => 'جميع الفئات',
+    'all_tags'           => 'جميع الوسوم',
+    'all_authors'        => 'جميع الكتّاب',
+    'clear_filters'      => 'مسح',
+    'no_articles'        => 'لا مقالات.',
+    'filter'             => 'تصفية',
+    'confirm_delete_article' => 'حذف هذا المقال؟ ستُزال جميع الوسائط والتعليقات.',
+    'article_deleted'    => 'تم حذف المقال.',
 
     // Shared actions
     'articles'                => 'مقالات',

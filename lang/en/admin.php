@@ -15,6 +15,8 @@ return [
     'nav_tags'            => 'Tags',
     'nav_back_home'       => 'Back to site',
     'nav_section_main'    => 'Main',
+    'nav_articles'       => 'Articles',
+
 
     // Stats
     'stat_users'          => 'Users',
@@ -54,6 +56,21 @@ return [
     'new_tag'                 => 'New Tag',
     'edit_tag'                => 'Edit Tag',
     'tag_name'                => 'Name',
+
+    // Articles
+    'articles_title'     => 'Articles',
+    'articles_subtitle'  => 'Manage all articles across CairoTimes.',
+    'search_articles'    => 'Search by title...',
+    'all_status'         => 'All statuses',
+    'all_categories'     => 'All categories',
+    'all_tags'           => 'All tags',
+    'all_authors'        => 'All authors',
+    'clear_filters'      => 'Clear',
+    'no_articles'        => 'No articles found.',
+    'filter'             => 'Filter',
+    'confirm_delete_article' => 'Delete this article? All media and comments will be removed.',
+    'article_deleted'    => 'Article deleted.',
+
 
     // Shared actions
     'articles'                => 'articles',

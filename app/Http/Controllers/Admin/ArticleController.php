@@ -1,0 +1,66 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Article;
+use App\Models\Category;
+use App\Models\Tag;
+use App\Models\User;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
+
+class ArticleController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $query = Article::with(['author', 'category'])->latest();
+
+        $this->applyFilters($query, $request);
+
+        return view('admin.articles.index', [
+            'articles'   => $query->paginate(25)->withQueryString(),
+            'categories' => Category::orderBy('name')->get(),
+            'tags'       => Tag::orderBy('name')->get(),  
+            'authors'    => User::whereHas('articles')->orderBy('firstname')->get(['id', 'firstname', 'lastname']),
+        ]);
+    }
+
+    public function destroy(
+        Article $article,
+    ): RedirectResponse {
+
+        Gate::authorize('delete', $article);
+
+        $article->delete();
+
+        return redirect()
+            ->route('admin.articles.index')
+            ->with('status', __('admin.article_deleted'));
+    }
+
+    private function applyFilters($query, Request $request): void
+    {
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        if ($request->filled('category')) {
+            $query->where('category_id', $request->category);
+        }
+
+        if ($request->filled('author')) {
+            $query->where('user_id', $request->author);
+        }
+
+        if ($request->filled('tag')) {
+           $query->whereHas('tags', fn ($q) => $q->where('tags.id', $request->tag));
+        }
+
+        if ($request->filled('search')) {
+            $query->where('title', 'LIKE', "%{$request->search}%");
+        }
+    }
+}

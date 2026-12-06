@@ -19,6 +19,8 @@ use App\Http\Controllers\FeedController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\AuthorsController;
 use App\Http\Controllers\MediaController;
+use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
+
 
 
 use Illuminate\Support\Facades\Route;
@@ -130,6 +132,7 @@ Route::middleware(['auth', 'admin'])
 
         Route::resource('categories', CategoryController::class)->except(['show']);
         Route::resource('tags', TagController::class)->except(['show']);
+        Route::resource('articles', AdminArticleController::class)->only(['index', 'destroy']);
 });
 
 // Public article routes
