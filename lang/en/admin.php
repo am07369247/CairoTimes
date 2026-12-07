@@ -18,7 +18,7 @@ return [
     'nav_articles'        => 'Articles',
     'nav_users'          => 'Users',
     'nav_comments'       => 'Comments',
-
+    'nav_media'     => 'Media',
 
 
     // Stats
@@ -104,7 +104,29 @@ return [
     'comment_deleted'         => 'Comment deleted.',
     'view'                    => 'View',
 
-
+         // ═══ Media Library ═══
+    'media_title'              => 'Media Library',
+    'media_subtitle'           => 'Browse and manage all media uploaded to CairoTimes.',
+    'media_total'              => 'Total files',
+    'media_images'             => 'Images',
+    'media_videos'             => 'Videos',
+    'media_audio'              => 'Audio',
+    'media_total_size'         => 'Storage used',
+    'media_search_placeholder' => 'Search by file name…',
+    'media_all_types'          => 'All media types',
+    'media_all_uploaders'      => 'All authors',
+    'media_all_articles'       => 'All articles',
+    'media_by'                 => 'by',
+    'media_unattached'         => 'Not attached to an article',
+    'media_empty'              => 'No media has been uploaded yet.',
+    'media_view'               => 'Open file',
+    'media_delete'             => 'Delete',
+    'media_confirm_delete'     => 'Delete this media file? It will also be removed from any article that uses it.',
+    'media_deleted'            => 'Media file deleted.',
+    'media_author'             => 'Author',
+    'media_article'            => 'Article',
+    'media_unknown_author'     => 'Unknown author',
+    
     // Shared actions
     'articles'                => 'articles',
     'slug_hint'               => 'A URL-friendly slug will be created automatically.',

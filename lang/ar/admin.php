@@ -19,6 +19,7 @@ return [
     'nav_articles'       => 'المقالات',
     'nav_users'          => 'المستخدمون',
     'nav_comments'       => 'التعليقات',
+    'nav_media'           => 'الوسائط',
 
 
     // Stats
@@ -103,6 +104,29 @@ return [
     'confirm_delete_comment'  => 'حذف هذا التعليق؟ ستُزال الردود أيضاً.',
     'comment_deleted'         => 'تم حذف التعليق.',
     'view'                    => 'عرض',
+
+    // ═══ Media Library ═══
+    'media_title'              => 'مكتبة الوسائط',
+    'media_subtitle'           => 'استعرض وأدر جميع الوسائط المرفوعة إلى كايرو تايمز.',
+    'media_total'              => 'إجمالي الملفات',
+    'media_images'             => 'الصور',
+    'media_videos'             => 'الفيديوهات',
+    'media_audio'              => 'الصوتيات',
+    'media_total_size'         => 'المساحة المستخدمة',
+    'media_search_placeholder' => 'ابحث باسم الملف…',
+    'media_all_types'          => 'جميع أنواع الوسائط',
+    'media_all_uploaders'      => 'جميع الكتّاب',
+    'media_all_articles'       => 'جميع المقالات',
+    'media_by'                 => 'بواسطة',
+    'media_unattached'         => 'غير مرتبط بأي مقال',
+    'media_empty'              => 'لم تُرفع أي وسائط بعد.',
+    'media_view'               => 'فتح الملف',
+    'media_delete'             => 'حذف',
+    'media_confirm_delete'     => 'هل تريد حذف ملف الوسائط هذا؟ سيُزال أيضاً من أي مقال يستخدمه.',
+    'media_deleted'            => 'تم حذف ملف الوسائط.',
+    'media_author'             => 'الكاتب',
+    'media_article'            => 'المقال',
+    'media_unknown_author'     => 'كاتب غير معروف',
 
     // Shared actions
     'articles'                => 'مقالات',

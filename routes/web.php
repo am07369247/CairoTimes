@@ -22,6 +22,8 @@ use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\CommentController as AdminCommentController;
+use App\Http\Controllers\Admin\MediaLibraryController;
+
 
 
 
@@ -145,6 +147,9 @@ Route::middleware(['auth', 'admin'])
         Route::patch('/users/{user}/status', [UserController::class, 'updateStatus'])->name('users.status');
 
         Route::resource('comments', AdminCommentController::class)->only(['index', 'destroy']);
+
+        Route::resource('media', MediaLibraryController::class)->only(['index', 'destroy']);
+
 });
 
 // Public article routes
