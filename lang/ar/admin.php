@@ -19,7 +19,9 @@ return [
     'nav_articles'       => 'المقالات',
     'nav_users'          => 'المستخدمون',
     'nav_comments'       => 'التعليقات',
-    'nav_media'           => 'الوسائط',
+    'nav_media'          => 'الوسائط',
+    'nav_reactions'       => 'التفاعلات',
+
 
 
     // Stats
@@ -127,6 +129,14 @@ return [
     'media_author'             => 'الكاتب',
     'media_article'            => 'المقال',
     'media_unknown_author'     => 'كاتب غير معروف',
+
+    // Reactions
+    'reactions_title'       => 'التفاعلات',
+    'reactions_subtitle'    => 'جميع التفاعلات في كايرو تايمز.',
+    'reactions_total'       => 'الإجمالي',
+    'reactions_all_types'   => 'جميع الأنواع',
+    'no_reactions'          => 'لا تفاعلات.',
+    'all_users'             => 'جميع المستخدمين',
 
     // Shared actions
     'articles'                => 'مقالات',

@@ -18,7 +18,9 @@ return [
     'nav_articles'        => 'Articles',
     'nav_users'          => 'Users',
     'nav_comments'       => 'Comments',
-    'nav_media'     => 'Media',
+    'nav_media'          => 'Media',
+    'nav_reactions'      => 'Reactions',
+
 
 
     // Stats
@@ -126,7 +128,15 @@ return [
     'media_author'             => 'Author',
     'media_article'            => 'Article',
     'media_unknown_author'     => 'Unknown author',
-    
+
+    // Reactions
+    'reactions_title'       => 'Reactions',
+    'reactions_subtitle'    => 'All reactions across CairoTimes.',
+    'reactions_total'       => 'Total',
+    'reactions_all_types'   => 'All types',
+    'no_reactions'          => 'No reactions found.',
+    'all_users'             => 'All users',
+
     // Shared actions
     'articles'                => 'articles',
     'slug_hint'               => 'A URL-friendly slug will be created automatically.',

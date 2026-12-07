@@ -23,10 +23,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\CommentController as AdminCommentController;
 use App\Http\Controllers\Admin\MediaLibraryController;
-
-
-
-
+use App\Http\Controllers\Admin\ReactionController as AdminReactionController;
 
 
 use Illuminate\Support\Facades\Route;
@@ -149,6 +146,8 @@ Route::middleware(['auth', 'admin'])
         Route::resource('comments', AdminCommentController::class)->only(['index', 'destroy']);
 
         Route::resource('media', MediaLibraryController::class)->only(['index', 'destroy']);
+
+        Route::get('/reactions', [AdminReactionController::class, 'index'])->name('reactions.index');
 
 });
 
