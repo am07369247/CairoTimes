@@ -9,6 +9,22 @@ return [
     'overview'            => 'Overview',
     'live_status'         => 'Live',
 
+    // Dashboard links & charts
+    'manage'                 => 'Manage',
+    'chart_activity'         => 'Activity — last 14 days',
+    'chart_articles_status'  => 'Articles by status',
+    'chart_reactions'        => 'Reactions breakdown',
+    'chart_top_categories'   => 'Top categories',
+    'chart_top_tags'         => 'Top tags',
+    'chart_top_authors'      => 'Top authors',
+    'chart_new_users'        => 'New users',
+    'chart_no_data'          => 'No data yet.',
+    'stat_bookmarks'         => 'Bookmarks',
+    'stat_media'             => 'Media',
+    'status_published'       => 'Published',
+    'status_draft'           => 'Draft',
+    'status_archived'        => 'Archived',
+
     // Nav
     'nav_dashboard'       => 'Dashboard',
     'nav_categories'      => 'Categories',

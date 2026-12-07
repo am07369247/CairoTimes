@@ -9,6 +9,22 @@ return [
     'overview'            => 'نظرة عامة',
     'live_status'         => 'مباشر',
 
+    // Dashboard links & charts
+    'manage'                 => 'إدارة',
+    'chart_activity'         => 'النشاط — آخر 14 يوماً',
+    'chart_articles_status'  => 'المقالات حسب الحالة',
+    'chart_reactions'        => 'توزيع التفاعلات',
+    'chart_top_categories'   => 'أكثر الفئات',
+    'chart_top_tags'         => 'أكثر الوسوم',
+    'chart_top_authors'      => 'أكثر الكتّاب',
+    'chart_new_users'        => 'مستخدمون جدد',
+    'chart_no_data'          => 'لا توجد بيانات بعد.',
+    'stat_bookmarks'         => 'المحفوظات',
+    'stat_media'             => 'الوسائط',
+    'status_published'       => 'منشور',
+    'status_draft'           => 'مسودة',
+    'status_archived'        => 'مؤرشف',
+
 
     // Nav
     'nav_dashboard'       => 'لوحة التحكم',
