@@ -20,7 +20,7 @@ return [
     'nav_comments'       => 'Comments',
     'nav_media'          => 'Media',
     'nav_reactions'      => 'Reactions',
-
+    'nav_bookmarks'      => 'Bookmarks',
 
 
     // Stats
@@ -106,7 +106,7 @@ return [
     'comment_deleted'         => 'Comment deleted.',
     'view'                    => 'View',
 
-         // ═══ Media Library ═══
+    // ═══ Media Library ═══
     'media_title'              => 'Media Library',
     'media_subtitle'           => 'Browse and manage all media uploaded to CairoTimes.',
     'media_total'              => 'Total files',
@@ -136,6 +136,18 @@ return [
     'reactions_all_types'   => 'All types',
     'no_reactions'          => 'No reactions found.',
     'all_users'             => 'All users',
+
+    // Bookmarks
+    'bookmarks_title'            => 'Bookmarks',
+    'bookmarks_subtitle'         => 'Bookmark activity across CairoTimes.',
+    'bookmarks_total'            => 'Total Bookmarks',
+    'bookmarks_groups'           => 'Groups',
+    'bookmarks_uncategorized'    => 'Uncategorized',
+    'bookmarks_users'            => 'Users',
+    'bookmarks_top_articles'     => 'Most Saved Articles',
+    'bookmarks_top_users'        => 'Most Active Savers',
+    'bookmarks_label'            => 'bookmarks',
+    'no_bookmarks'               => 'No bookmarks yet.',
 
     // Shared actions
     'articles'                => 'articles',

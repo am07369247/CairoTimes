@@ -21,6 +21,7 @@ return [
     'nav_comments'       => 'التعليقات',
     'nav_media'          => 'الوسائط',
     'nav_reactions'       => 'التفاعلات',
+    'nav_bookmarks'              => 'المحفوظات',
 
 
 
@@ -137,6 +138,18 @@ return [
     'reactions_all_types'   => 'جميع الأنواع',
     'no_reactions'          => 'لا تفاعلات.',
     'all_users'             => 'جميع المستخدمين',
+
+    // Bookmarks
+    'bookmarks_title'            => 'المحفوظات',
+    'bookmarks_subtitle'         => 'نشاط الحفظ في كايرو تايمز.',
+    'bookmarks_total'            => 'إجمالي المحفوظات',
+    'bookmarks_groups'           => 'المجموعات',
+    'bookmarks_uncategorized'    => 'غير مصنفة',
+    'bookmarks_users'            => 'المستخدمون',
+    'bookmarks_top_articles'     => 'أكثر المقالات حفظاً',
+    'bookmarks_top_users'        => 'أكثر المستخدمين نشاطاً',
+    'bookmarks_label'            => 'محفوظات',
+    'no_bookmarks'               => 'لا محفوظات بعد.',
 
     // Shared actions
     'articles'                => 'مقالات',

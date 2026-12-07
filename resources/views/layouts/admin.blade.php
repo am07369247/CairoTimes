@@ -131,6 +131,7 @@
                         ['route' => 'admin.users.index',      'label' => __('admin.nav_users'),      'prefix' => 'admin.users',      'icon' => 'users'],
                         ['route' => 'admin.media.index',      'label' => __('admin.nav_media'),      'prefix' => 'admin.media',      'icon' => 'image'],
                         ['route' => 'admin.reactions.index', 'label' => __('admin.nav_reactions'), 'prefix' => 'admin.reactions', 'icon' => 'heart'],
+                        ['route' => 'admin.bookmarks.index', 'label' => __('admin.nav_bookmarks'), 'prefix' => 'admin.bookmarks', 'icon' => 'bookmark'],
 
                     ];
                 @endphp
@@ -179,6 +180,10 @@
                             @elseif ($item['icon'] === 'heart')
                             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                            @elseif ($item['icon'] === 'bookmark')
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
                             </svg>
                             @endif
 
