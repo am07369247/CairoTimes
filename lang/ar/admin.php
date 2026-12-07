@@ -17,7 +17,8 @@ return [
     'nav_back_home'       => 'العودة للموقع',
     'nav_section_main'    => 'الرئيسية',
     'nav_articles'       => 'المقالات',
-    'nav_users' => 'المستخدمون',
+    'nav_users'          => 'المستخدمون',
+    'nav_comments'       => 'التعليقات',
 
 
     // Stats
@@ -88,6 +89,20 @@ return [
     'comments_label'     => 'تعليقات',
     'view_profile'  => 'عرض الملف',
     'view_articles' => 'عرض المقالات',
+
+
+    // Comments
+    'comments_title'          => 'التعليقات',
+    'comments_subtitle'       => 'إدارة جميع التعليقات في كايرو تايمز.',
+    'search_comments'         => 'ابحث في محتوى التعليقات...',
+    'all_articles'            => 'جميع المقالات',
+    'top_level_only'          => 'التعليقات الرئيسية فقط',
+    'reply_badge'             => 'رد',
+    'on'                      => 'على',
+    'no_comments'             => 'لا تعليقات.',
+    'confirm_delete_comment'  => 'حذف هذا التعليق؟ ستُزال الردود أيضاً.',
+    'comment_deleted'         => 'تم حذف التعليق.',
+    'view'                    => 'عرض',
 
     // Shared actions
     'articles'                => 'مقالات',

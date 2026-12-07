@@ -21,6 +21,8 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\CommentController as AdminCommentController;
+
 
 
 
@@ -133,7 +135,7 @@ Route::middleware(['auth', 'admin'])
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
         Route::resource('categories', CategoryController::class)->except(['show']);
-        
+
         Route::resource('tags', TagController::class)->except(['show']);
 
         Route::resource('articles', AdminArticleController::class)->only(['index', 'destroy']);
@@ -141,6 +143,8 @@ Route::middleware(['auth', 'admin'])
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::patch('/users/{user}/role', [UserController::class, 'updateRole'])->name('users.role');
         Route::patch('/users/{user}/status', [UserController::class, 'updateStatus'])->name('users.status');
+
+        Route::resource('comments', AdminCommentController::class)->only(['index', 'destroy']);
 });
 
 // Public article routes

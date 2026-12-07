@@ -127,6 +127,7 @@
                         ['route' => 'admin.categories.index', 'label' => __('admin.nav_categories'), 'prefix' => 'admin.categories',       'icon' => 'folder'],
                         ['route' => 'admin.articles.index',   'label' => __('admin.nav_articles'),   'prefix' => 'admin.articles',   'icon' => 'article'],
                         ['route' => 'admin.tags.index',       'label' => __('admin.nav_tags'),       'prefix' => 'admin.tags',             'icon' => 'tag'],
+                        ['route' => 'admin.comments.index',   'label' => __('admin.nav_comments'),   'prefix' => 'admin.comments',   'icon' => 'comment'],
                         ['route' => 'admin.users.index',      'label' => __('admin.nav_users'),      'prefix' => 'admin.users',      'icon' => 'users'],
                     ];
                 @endphp
@@ -159,6 +160,10 @@
                             @elseif ($item['icon'] === 'article')
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                            @elseif ($item['icon'] === 'comment')
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
                             </svg>
                             @elseif ($item['icon'] === 'users')
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

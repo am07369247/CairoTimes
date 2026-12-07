@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Actions\Admin\DeleteCommentAsAdmin;
+use App\Http\Controllers\Controller;
+use App\Models\Article;
+use App\Models\Comment;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
+
+class CommentController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $query = Comment::with(['user', 'article'])->latest();
+
+        $this->applyFilters($query, $request);
+
+        return view('admin.comments.index', [
+            'comments' => $query->paginate(30)->withQueryString(),
+            //WhereHas() give me articles that have at least one comment.
+            'articles' => Article::whereHas('comments')->orderBy('title')->get(['id', 'title']),
+        ]);
+    }
+
+    public function destroy(
+        Comment $comment,
+    ): RedirectResponse {
+        Gate::authorize('delete', $comment);
+
+        $comment->delete();
+
+        return redirect()
+            ->route('admin.comments.index')
+            ->with('status', __('admin.comment_deleted'));
+    }
+
+    private function applyFilters($query, Request $request): void
+    {
+        if ($request->filled('article')) {
+            $query->where('article_id', $request->article);
+        }
+
+        if ($request->filled('search')) {
+            $query->where('content', 'LIKE', "%{$request->search}%");
+        }
+
+        if ($request->boolean('top_level')) {
+            $query->whereNull('parent_id');
+        }
+    }
+}

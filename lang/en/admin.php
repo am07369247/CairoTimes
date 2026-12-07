@@ -15,8 +15,9 @@ return [
     'nav_tags'            => 'Tags',
     'nav_back_home'       => 'Back to site',
     'nav_section_main'    => 'Main',
-    'nav_articles'       => 'Articles',
-    'nav_users' => 'Users',
+    'nav_articles'        => 'Articles',
+    'nav_users'          => 'Users',
+    'nav_comments'       => 'Comments',
 
 
 
@@ -88,6 +89,20 @@ return [
     'comments_label'     => 'comments',
     'view_profile'  => 'View Profile',
     'view_articles' => 'View Articles',
+
+
+    // Comments
+    'comments_title'          => 'Comments',
+    'comments_subtitle'       => 'Moderate all comments across CairoTimes.',
+    'search_comments'         => 'Search comment content...',
+    'all_articles'            => 'All articles',
+    'top_level_only'          => 'Top-level only',
+    'reply_badge'             => 'Reply',
+    'on'                      => 'on',
+    'no_comments'             => 'No comments found.',
+    'confirm_delete_comment'  => 'Delete this comment? Replies will also be removed.',
+    'comment_deleted'         => 'Comment deleted.',
+    'view'                    => 'View',
 
 
     // Shared actions
