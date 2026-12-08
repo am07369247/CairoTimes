@@ -7,6 +7,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Article;
 use App\Models\Media;
 use App\Models\User;
+use App\Actions\Admin\ExportMediaToCsv;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -93,5 +95,14 @@ class MediaLibraryController extends Controller
         return Article::where('content', 'LIKE', '%[[media:%')
             ->orderBy('title')
             ->get(['id', 'title']);
+    }
+
+
+    public function export(Request $request, ExportMediaToCsv $action): StreamedResponse
+    {
+        return $action->execute([
+            'type'   => $request->input('type'),
+            'search' => $request->input('search'),
+        ]);
     }
 }

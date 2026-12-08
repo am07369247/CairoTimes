@@ -186,6 +186,9 @@ return [
     'bulk_suspended' => ':count user(s) suspended.',
     'bulk_activated' => ':count user(s) activated.',
 
+    // Export to CSV
+    'export_csv' => 'Export CSV',
+
     // Shared actions
     'articles'                => 'articles',
     'slug_hint'               => 'A URL-friendly slug will be created automatically.',

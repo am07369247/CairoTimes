@@ -188,6 +188,9 @@ return [
     'bulk_suspended' => 'تم إيقاف :count مستخدم.',
     'bulk_activated' => 'تم تنشيط :count مستخدم.',
 
+    // Export to CSV
+    'export_csv' => 'تصدير CSV',
+
     // Shared actions
     'articles'                => 'مقالات',
     'slug_hint'               => 'سيتم إنشاء رابط URL صديق تلقائياً.',

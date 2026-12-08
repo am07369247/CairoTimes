@@ -11,6 +11,8 @@ use App\Actions\Admin\BulkArticle;
 use App\Http\Requests\Admin\BulkArticleRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use App\Actions\Admin\ExportArticlesToCsv;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
@@ -84,5 +86,18 @@ class ArticleController extends Controller
         return redirect()
             ->route('admin.articles.index')
             ->with('status', $message);
+    }
+
+
+
+    public function export(Request $request, ExportArticlesToCsv $action): StreamedResponse
+    {
+        return $action->execute([
+            // passing the filters!
+            'status'   => $request->input('status'),
+            'category' => $request->input('category'),
+            'author'   => $request->input('author'),
+            'search'   => $request->input('search'),
+        ]);
     }
 }

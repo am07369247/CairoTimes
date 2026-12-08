@@ -10,6 +10,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use App\Actions\Admin\BulkComment;
 use App\Http\Requests\Admin\BulkCommentRequest;
+use App\Actions\Admin\ExportCommentsToCsv;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
@@ -62,5 +64,15 @@ class CommentController extends Controller
         return redirect()
             ->route('admin.comments.index')
             ->with('status', __('admin.bulk_deleted', ['count' => $count]));
+    }
+
+
+    public function export(Request $request, ExportCommentsToCsv $action): StreamedResponse
+    {
+        return $action->execute([
+            'article'   => $request->input('article'),
+            'search'    => $request->input('search'),
+            'top_level' => $request->boolean('top_level'),
+        ]);
     }
 }

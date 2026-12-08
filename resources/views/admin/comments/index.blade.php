@@ -53,6 +53,14 @@
                 {{ __('admin.filter') }}
             </button>
 
+            <a href="{{ route('admin.comments.export', request()->query()) }}"
+            class="inline-flex items-center gap-1.5 px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold rounded-lg transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                {{ __('admin.export_csv') }}
+            </a>
+
             @if (request()->hasAny(['search', 'article', 'top_level']))
                 <a href="{{ route('admin.comments.index') }}"
                    class="px-4 py-2 text-sm text-gray-600 hover:text-red-600 font-semibold">

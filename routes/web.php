@@ -139,17 +139,26 @@ Route::middleware(['auth', 'admin'])
 
         Route::resource('articles', AdminArticleController::class)->only(['index', 'destroy']);
         Route::post('/articles/bulk', [AdminArticleController::class, 'bulk'])->name('articles.bulk');
+        Route::get('/articles/export', [AdminArticleController::class, 'export'])->name('articles.export');
+
+
 
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::patch('/users/{user}/role', [UserController::class, 'updateRole'])->name('users.role');
         Route::patch('/users/{user}/status', [UserController::class, 'updateStatus'])->name('users.status');
         Route::post('/users/bulk', [UserController::class, 'bulk'])->name('users.bulk');
+        Route::get('/users/export', [UserController::class, 'export'])->name('users.export');
+
 
         Route::resource('comments', AdminCommentController::class)->only(['index', 'destroy']);
         Route::post('/comments/bulk', [AdminCommentController::class, 'bulk'])->name('comments.bulk');
+        Route::get('/comments/export', [AdminCommentController::class, 'export'])->name('comments.export');
+
 
 
         Route::resource('media', MediaLibraryController::class)->only(['index', 'destroy']);
+        Route::get('/media/export', [MediaLibraryController::class, 'export'])->name('media.export');
+
 
         Route::get('/reactions', [AdminReactionController::class, 'index'])->name('reactions.index');
 

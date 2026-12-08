@@ -10,7 +10,8 @@ use App\Http\Requests\Admin\UpdateUserStatusRequest;
 use App\Models\User;
 use App\Actions\Admin\BulkUser;
 use App\Http\Requests\Admin\BulkUserRequest;
-
+use App\Actions\Admin\ExportUsersToCsv;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -84,5 +85,16 @@ class UserController extends Controller
         return redirect()
             ->route('admin.users.index')
             ->with('status', $message);
+    }
+
+
+
+    public function export(Request $request, ExportUsersToCsv $action): StreamedResponse
+    {
+        return $action->execute([
+            'role'   => $request->input('role'),
+            'status' => $request->input('status'),
+            'search' => $request->input('search'),
+        ]);
     }
 }
