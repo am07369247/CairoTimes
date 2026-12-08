@@ -8,6 +8,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateUserRoleRequest;
 use App\Http\Requests\Admin\UpdateUserStatusRequest;
 use App\Models\User;
+use App\Actions\Admin\BulkUser;
+use App\Http\Requests\Admin\BulkUserRequest;
+
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -63,5 +66,23 @@ class UserController extends Controller
                   ->orWhere('username', 'LIKE', "%{$request->search}%");
             });
         }
+    }
+
+    public function bulk(BulkUserRequest $request, BulkUser $action): RedirectResponse
+    {
+        $count = $action->execute(
+            $request->user(),
+            $request->validated('ids'),
+            $request->validated('action')
+        );
+
+        $message = match ($request->validated('action')) {
+            'suspend'  => __('admin.bulk_suspended', ['count' => $count]),
+            'activate' => __('admin.bulk_activated', ['count' => $count]),
+        };
+
+        return redirect()
+            ->route('admin.users.index')
+            ->with('status', $message);
     }
 }

@@ -165,6 +165,27 @@ return [
     'bookmarks_label'            => 'bookmarks',
     'no_bookmarks'               => 'No bookmarks yet.',
 
+    // ═══ Bulk actions ═══
+    'bulk_select'    => 'Bulk',
+    'select_all'     => 'Select all',
+    'selected'       => 'selected',
+    'bulk_action'    => 'Bulk action...',
+    'bulk_publish'   => 'Publish',
+    'bulk_draft'     => 'Move to draft',
+    'bulk_archive'   => 'Archive',
+    'bulk_delete'    => 'Delete',
+    'bulk_suspend'   => 'Suspend',
+    'bulk_activate'  => 'Activate',
+    'bulk_confirm'   => 'Apply this action to the selected items?',
+    'apply'          => 'Apply',
+    'cancel'         => 'Cancel',
+    'bulk_deleted'   => ':count item(s) deleted.',
+    'bulk_published' => ':count article(s) published.',
+    'bulk_drafted'   => ':count article(s) moved to draft.',
+    'bulk_archived'  => ':count article(s) archived.',
+    'bulk_suspended' => ':count user(s) suspended.',
+    'bulk_activated' => ':count user(s) activated.',
+
     // Shared actions
     'articles'                => 'articles',
     'slug_hint'               => 'A URL-friendly slug will be created automatically.',

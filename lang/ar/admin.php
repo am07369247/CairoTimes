@@ -167,6 +167,27 @@ return [
     'bookmarks_label'            => 'محفوظات',
     'no_bookmarks'               => 'لا محفوظات بعد.',
 
+    // ═══ Bulk actions ═══
+    'bulk_select'    => 'إجراءات جماعية',
+    'select_all'     => 'تحديد الكل',
+    'selected'       => 'محدد',
+    'bulk_action'    => 'إجراء جماعي...',
+    'bulk_publish'   => 'نشر',
+    'bulk_draft'     => 'نقل إلى المسودات',
+    'bulk_archive'   => 'أرشفة',
+    'bulk_delete'    => 'حذف',
+    'bulk_suspend'   => 'إيقاف',
+    'bulk_activate'  => 'تنشيط',
+    'bulk_confirm'   => 'تطبيق هذا الإجراء على العناصر المحددة؟',
+    'apply'          => 'تطبيق',
+    'cancel'         => 'إلغاء',
+    'bulk_deleted'   => 'تم حذف :count عنصر.',
+    'bulk_published' => 'تم نشر :count مقال.',
+    'bulk_drafted'   => 'تم نقل :count مقال إلى المسودات.',
+    'bulk_archived'  => 'تم أرشفة :count مقال.',
+    'bulk_suspended' => 'تم إيقاف :count مستخدم.',
+    'bulk_activated' => 'تم تنشيط :count مستخدم.',
+
     // Shared actions
     'articles'                => 'مقالات',
     'slug_hint'               => 'سيتم إنشاء رابط URL صديق تلقائياً.',

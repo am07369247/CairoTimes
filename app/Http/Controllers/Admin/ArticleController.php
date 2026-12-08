@@ -7,6 +7,8 @@ use App\Models\Article;
 use App\Models\Category;
 use App\Models\Tag;
 use App\Models\User;
+use App\Actions\Admin\BulkArticle;
+use App\Http\Requests\Admin\BulkArticleRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -63,5 +65,24 @@ class ArticleController extends Controller
         if ($request->filled('search')) {
             $query->where('title', 'LIKE', "%{$request->search}%");
         }
+    }
+
+    public function bulk(BulkArticleRequest $request, BulkArticle $action): RedirectResponse
+    {
+        $count = $action->execute(
+            $request->validated('ids'),
+            $request->validated('action')
+        );
+
+        $message = match ($request->validated('action')) {
+            'delete'  => __('admin.bulk_deleted', ['count' => $count]),
+            'publish' => __('admin.bulk_published', ['count' => $count]),
+            'draft'   => __('admin.bulk_drafted', ['count' => $count]),
+            'archive' => __('admin.bulk_archived', ['count' => $count]),
+        };
+
+        return redirect()
+            ->route('admin.articles.index')
+            ->with('status', $message);
     }
 }

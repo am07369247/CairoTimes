@@ -8,6 +8,8 @@ use App\Models\Article;
 use App\Models\Comment;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use App\Actions\Admin\BulkComment;
+use App\Http\Requests\Admin\BulkCommentRequest;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
@@ -51,5 +53,14 @@ class CommentController extends Controller
         if ($request->boolean('top_level')) {
             $query->whereNull('parent_id');
         }
+    }
+
+    public function bulk(BulkCommentRequest $request, BulkComment $action): RedirectResponse
+    {
+        $count = $action->execute($request->validated('ids'));
+
+        return redirect()
+            ->route('admin.comments.index')
+            ->with('status', __('admin.bulk_deleted', ['count' => $count]));
     }
 }

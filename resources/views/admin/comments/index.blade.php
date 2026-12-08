@@ -6,9 +6,18 @@
     <div class="max-w-6xl mx-auto">
 
         {{-- Header --}}
-        <div class="mb-6">
-            <h1 class="font-display text-3xl font-bold text-amber-50">{{ __('admin.comments_title') }}</h1>
-            <p class="mt-1 text-sm text-amber-200/60">{{ __('admin.comments_subtitle') }}</p>
+        <div class="mb-6 flex items-start justify-between gap-3">
+            <div>
+                <h1 class="font-display text-3xl font-bold text-amber-50">{{ __('admin.comments_title') }}</h1>
+                <p class="mt-1 text-sm text-amber-200/60">{{ __('admin.comments_subtitle') }}</p>
+            </div>
+
+            @if ($comments->isNotEmpty())
+                <button type="button" id="bulk-toggle"
+                        class="px-4 py-2 text-sm font-semibold text-gray-700 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition">
+                    {{ __('admin.bulk_select') }}
+                </button>
+            @endif
         </div>
 
         {{-- Flash --}}
@@ -61,86 +70,105 @@
                     <p>{{ __('admin.no_comments') }}</p>
                 </div>
             @else
-                <div class="divide-y divide-gray-100">
-                    @foreach ($comments as $comment)
-                        <div class="p-4 hover:bg-gray-50 transition">
-                            <div class="flex items-start gap-3">
+                <form id="bulk-form" method="POST" action="{{ route('admin.comments.bulk') }}">
+                    @csrf
 
-                                {{-- Avatar --}}
-                                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white font-bold text-xs flex-shrink-0">
-                                    @if ($comment->user->avatar)
-                                        <img src="{{ Storage::url($comment->user->avatar) }}" alt="" class="w-full h-full object-cover rounded-full">
-                                    @else
-                                        {{ mb_substr($comment->user->firstname, 0, 1) }}{{ mb_substr($comment->user->lastname, 0, 1) }}
-                                    @endif
-                                </div>
+                    {{-- Bulk bar (hidden by default) --}}
+                    <div id="bulk-bar" class="hidden p-4 bg-gray-50 border-b border-gray-100 flex flex-wrap items-center gap-3">
+                        <label class="inline-flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
+                            <input type="checkbox" id="select-all"
+                                   class="rounded border-gray-300 text-red-600 focus:ring-red-500">
+                            <span>{{ __('admin.select_all') }}</span>
+                        </label>
 
-                                {{-- Content --}}
-                                <div class="flex-1 min-w-0">
-                                    <div class="text-xs text-gray-500 mb-1 flex items-center gap-2 flex-wrap">
-                                        <a href="{{ route('authors.show', $comment->user) }}"
-                                           target="_blank"
-                                           class="font-semibold text-gray-900 hover:text-red-700 transition">
-                                            {{ $comment->user->firstname }} {{ $comment->user->lastname }}
-                                        </a>
+                        <span id="selected-count" class="text-xs text-gray-500">
+                            0 {{ __('admin.selected') }}
+                        </span>
 
-                                        <span>·</span>
+                        <div class="flex-1"></div>
 
-                                        <span>{{ __('admin.on') }}</span>
+                        <select name="action" id="bulk-action" required
+                                class="px-3 py-1.5 border border-gray-200 rounded-lg text-sm text-gray-900">
+                            <option value="">{{ __('admin.bulk_action') }}</option>
+                            <option value="delete">{{ __('admin.bulk_delete') }}</option>
+                        </select>
 
-                                        <a href="{{ route('articles.show', $comment->article) }}"
-                                           target="_blank"
-                                           class="text-red-600 hover:underline truncate max-w-[200px]">
-                                            {{ Str::limit($comment->article->title, 40) }}
-                                        </a>
+                        <button type="submit" id="bulk-apply" disabled
+                                onclick="return confirm('{{ __('admin.bulk_confirm') }}')"
+                                class="px-4 py-1.5 bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold rounded-lg transition">
+                            {{ __('admin.apply') }}
+                        </button>
+                    </div>
 
-                                        <span>·</span>
+                    {{-- Rows --}}
+                    <div class="divide-y divide-gray-100">
+                        @foreach ($comments as $comment)
+                            <div class="p-4 hover:bg-gray-50 transition">
+                                <div class="flex items-start gap-3">
 
-                                        <span>{{ $comment->created_at->diffForHumans() }}</span>
+                                    {{-- Checkbox --}}
+                                    <input type="checkbox" name="ids[]" value="{{ $comment->id }}"
+                                           class="bulk-checkbox hidden rounded border-gray-300 text-red-600 focus:ring-red-500 flex-shrink-0 mt-1">
 
-                                        @if ($comment->parent_id)
-                                            <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-semibold">
-                                                {{ __('admin.reply_badge') }}
-                                            </span>
+                                    {{-- Avatar --}}
+                                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white font-bold text-xs flex-shrink-0">
+                                        @if ($comment->user->avatar)
+                                            <img src="{{ Storage::url($comment->user->avatar) }}" alt="" class="w-full h-full object-cover rounded-full">
+                                        @else
+                                            {{ mb_substr($comment->user->firstname, 0, 1) }}{{ mb_substr($comment->user->lastname, 0, 1) }}
                                         @endif
                                     </div>
 
-                                    <p class="text-sm text-gray-800 leading-relaxed line-clamp-3">
-                                        {{ $comment->content }}
-                                    </p>
-                                </div>
+                                    {{-- Content --}}
+                                    <div class="flex-1 min-w-0">
+                                        <div class="text-xs text-gray-500 mb-1 flex items-center gap-2 flex-wrap">
+                                            <a href="{{ route('authors.show', $comment->user) }}"
+                                               target="_blank"
+                                               class="font-semibold text-gray-900 hover:text-red-700 transition">
+                                                {{ $comment->user->firstname }} {{ $comment->user->lastname }}
+                                            </a>
 
-                                {{-- Actions --}}
-                                <div class="flex items-center gap-2 flex-shrink-0">
+                                            <span>·</span>
+
+                                            <span>{{ __('admin.on') }}</span>
+
+                                            <a href="{{ route('articles.show', $comment->article) }}"
+                                               target="_blank"
+                                               class="text-red-600 hover:underline truncate max-w-[200px]">
+                                                {{ Str::limit($comment->article->title, 40) }}
+                                            </a>
+
+                                            <span>·</span>
+
+                                            <span>{{ $comment->created_at->diffForHumans() }}</span>
+
+                                            @if ($comment->parent_id)
+                                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-semibold">
+                                                    {{ __('admin.reply_badge') }}
+                                                </span>
+                                            @endif
+                                        </div>
+
+                                        <p class="text-sm text-gray-800 leading-relaxed line-clamp-3">
+                                            {{ $comment->content }}
+                                        </p>
+                                    </div>
+
+                                    {{-- View link --}}
                                     <a href="{{ route('articles.show', $comment->article) }}#comments"
                                        target="_blank"
-                                       class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-gray-600 border border-gray-200 rounded-md hover:bg-gray-50 hover:text-red-600 transition">
+                                       class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-gray-600 border border-gray-200 rounded-md hover:bg-gray-50 hover:text-red-600 transition flex-shrink-0">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                                         </svg>
                                         <span class="hidden sm:inline">{{ __('admin.view') }}</span>
                                     </a>
-
-                                    @can('delete', $comment)
-                                        <form method="POST" action="{{ route('admin.comments.destroy', $comment) }}"
-                                              onsubmit="return confirm('{{ __('admin.confirm_delete_comment') }}')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit"
-                                                    class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-red-600 border border-red-200 rounded-md hover:bg-red-50 transition">
-                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                                                </svg>
-                                                <span class="hidden sm:inline">{{ __('admin.delete') }}</span>
-                                            </button>
-                                        </form>
-                                    @endcan
                                 </div>
                             </div>
-                        </div>
-                    @endforeach
-                </div>
+                        @endforeach
+                    </div>
+                </form>
 
                 <div class="p-4 bg-gray-50 border-t border-gray-100">
                     {{ $comments->links() }}
@@ -148,4 +176,72 @@
             @endif
         </div>
     </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggleBtn = document.getElementById('bulk-toggle');
+        const bulkBar = document.getElementById('bulk-bar');
+        const selectAll = document.getElementById('select-all');
+        const checkboxes = document.querySelectorAll('.bulk-checkbox');
+        const selectedCount = document.getElementById('selected-count');
+        const bulkApply = document.getElementById('bulk-apply');
+        const bulkAction = document.getElementById('bulk-action');
+
+        if (!toggleBtn) return;
+
+        let bulkMode = false;
+
+        function updateState() {
+            const checked = document.querySelectorAll('.bulk-checkbox:checked').length;
+
+            selectedCount.textContent = `${checked} {{ __('admin.selected') }}`;
+            bulkApply.disabled = checked === 0 || !bulkAction.value;
+
+            if (selectAll) {
+                selectAll.checked = checked > 0 && checked === checkboxes.length;
+                selectAll.indeterminate = checked > 0 && checked < checkboxes.length;
+            }
+        }
+
+        function enterBulkMode() {
+            bulkMode = true;
+            bulkBar.classList.remove('hidden');
+            checkboxes.forEach(cb => cb.classList.remove('hidden'));
+            toggleBtn.textContent = '{{ __('admin.cancel') }}';
+            toggleBtn.classList.remove('bg-white', 'text-gray-700', 'border-gray-200', 'hover:bg-gray-50');
+            toggleBtn.classList.add('bg-gray-200', 'text-gray-800');
+        }
+
+        function exitBulkMode() {
+            bulkMode = false;
+            bulkBar.classList.add('hidden');
+            checkboxes.forEach(cb => {
+                cb.classList.add('hidden');
+                cb.checked = false;
+            });
+            if (selectAll) {
+                selectAll.checked = false;
+                selectAll.indeterminate = false;
+            }
+            bulkAction.value = '';
+            bulkApply.disabled = true;
+            toggleBtn.textContent = '{{ __('admin.bulk_select') }}';
+            toggleBtn.classList.add('bg-white', 'text-gray-700', 'border-gray-200', 'hover:bg-gray-50');
+            toggleBtn.classList.remove('bg-gray-200', 'text-gray-800');
+            updateState();
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            bulkMode ? exitBulkMode() : enterBulkMode();
+        });
+
+        selectAll?.addEventListener('change', () => {
+            checkboxes.forEach(cb => cb.checked = selectAll.checked);
+            updateState();
+        });
+
+        checkboxes.forEach(cb => cb.addEventListener('change', updateState));
+        bulkAction?.addEventListener('change', updateState);
+    });
+    </script>
 @endsection

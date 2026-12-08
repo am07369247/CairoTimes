@@ -6,9 +6,18 @@
     <div class="max-w-6xl mx-auto">
 
         {{-- Header --}}
-        <div class="mb-6">
-            <h1 class="font-display text-3xl font-bold text-amber-50">{{ __('admin.articles_title') }}</h1>
-            <p class="mt-1 text-sm text-amber-200/60">{{ __('admin.articles_subtitle') }}</p>
+        <div class="mb-6 flex items-start justify-between gap-3">
+            <div>
+                <h1 class="font-display text-3xl font-bold text-amber-50">{{ __('admin.articles_title') }}</h1>
+                <p class="mt-1 text-sm text-amber-200/60">{{ __('admin.articles_subtitle') }}</p>
+            </div>
+
+            @if ($articles->isNotEmpty())
+                <button type="button" id="bulk-toggle"
+                        class="px-4 py-2 text-sm font-semibold text-gray-700 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition">
+                    {{ __('admin.bulk_select') }}
+                </button>
+            @endif
         </div>
 
         {{-- Flash --}}
@@ -78,55 +87,82 @@
                     <p>{{ __('admin.no_articles') }}</p>
                 </div>
             @else
-                <div class="divide-y divide-gray-100">
-                    @foreach ($articles as $article)
-                        <div class="p-4 hover:bg-gray-50 transition flex items-center gap-4">
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center gap-2 mb-1 flex-wrap">
-                                    <a href="{{ route('articles.show', $article) }}"
-                                       target="_blank"
-                                       class="text-sm font-semibold text-gray-900 hover:text-red-700 truncate">
-                                        {{ $article->title }}
-                                    </a>
-                                    <span @class([
-                                        'text-[10px] px-2 py-0.5 rounded-full font-semibold flex-shrink-0',
-                                        'bg-green-100 text-green-700' => $article->status === 'published',
-                                        'bg-yellow-100 text-yellow-700' => $article->status === 'draft',
-                                        'bg-gray-100 text-gray-600' => $article->status === 'archived',
-                                    ])>
-                                        {{ __('articles.status_' . $article->status) }}
-                                    </span>
-                                </div>
+                <form id="bulk-form" method="POST" action="{{ route('admin.articles.bulk') }}">
+                    @csrf
 
-                                <div class="text-xs text-gray-500 flex items-center gap-2 flex-wrap">
-                                    <span>{{ $article->author->firstname }} {{ $article->author->lastname }}</span>
-                                    @if ($article->category)
+                    {{-- Bulk bar (hidden by default) --}}
+                    <div id="bulk-bar" class="hidden p-4 bg-gray-50 border-b border-gray-100 flex flex-wrap items-center gap-3">
+                        <label class="inline-flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
+                            <input type="checkbox" id="select-all"
+                                   class="rounded border-gray-300 text-red-600 focus:ring-red-500">
+                            <span>{{ __('admin.select_all') }}</span>
+                        </label>
+
+                        <span id="selected-count" class="text-xs text-gray-500">
+                            0 {{ __('admin.selected') }}
+                        </span>
+
+                        <div class="flex-1"></div>
+
+                        <select name="action" id="bulk-action" required
+                                class="px-3 py-1.5 border border-gray-200 rounded-lg text-sm text-gray-900">
+                            <option value="">{{ __('admin.bulk_action') }}</option>
+                            <option value="publish">{{ __('admin.bulk_publish') }}</option>
+                            <option value="draft">{{ __('admin.bulk_draft') }}</option>
+                            <option value="archive">{{ __('admin.bulk_archive') }}</option>
+                            <option value="delete">{{ __('admin.bulk_delete') }}</option>
+                        </select>
+
+                        <button type="submit" id="bulk-apply" disabled
+                                onclick="return confirm('{{ __('admin.bulk_confirm') }}')"
+                                class="px-4 py-1.5 bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold rounded-lg transition">
+                            {{ __('admin.apply') }}
+                        </button>
+                    </div>
+
+                    {{-- Rows --}}
+                    <div class="divide-y divide-gray-100">
+                        @foreach ($articles as $article)
+                            <div class="p-4 hover:bg-gray-50 transition flex items-center gap-4">
+                                <input type="checkbox" name="ids[]" value="{{ $article->id }}"
+                                       class="bulk-checkbox hidden rounded border-gray-300 text-red-600 focus:ring-red-500 flex-shrink-0">
+
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-2 mb-1 flex-wrap">
+                                        <a href="{{ route('articles.show', $article) }}"
+                                           target="_blank"
+                                           class="text-sm font-semibold text-gray-900 hover:text-red-700 truncate">
+                                            {{ $article->title }}
+                                        </a>
+                                        <span @class([
+                                            'text-[10px] px-2 py-0.5 rounded-full font-semibold flex-shrink-0',
+                                            'bg-green-100 text-green-700' => $article->status === 'published',
+                                            'bg-yellow-100 text-yellow-700' => $article->status === 'draft',
+                                            'bg-gray-100 text-gray-600' => $article->status === 'archived',
+                                        ])>
+                                            {{ __('articles.status_' . $article->status) }}
+                                        </span>
+                                    </div>
+
+                                    <div class="text-xs text-gray-500 flex items-center gap-2 flex-wrap">
+                                        <span>{{ $article->author->firstname }} {{ $article->author->lastname }}</span>
+                                        @if ($article->category)
+                                            <span>·</span>
+                                            <span>{{ $article->category->name }}</span>
+                                        @endif
                                         <span>·</span>
-                                        <span>{{ $article->category->name }}</span>
-                                    @endif
-                                    <span>·</span>
-                                    <span>{{ $article->created_at->diffForHumans() }}</span>
+                                        <span>{{ $article->created_at->diffForHumans() }}</span>
+                                    </div>
                                 </div>
+
+                                <a href="{{ route('articles.edit', $article) }}"
+                                   class="text-xs text-gray-500 hover:text-red-600 font-semibold flex-shrink-0">
+                                    {{ __('admin.edit') }}
+                                </a>
                             </div>
-
-                            <a href="{{ route('articles.edit', $article) }}"
-                               class="text-xs text-gray-500 hover:text-red-600 font-semibold flex-shrink-0">
-                                {{ __('admin.edit') }}
-                            </a>
-
-                            <form method="POST"
-                                  action="{{ route('admin.articles.destroy', $article) }}"
-                                  onsubmit="return confirm('{{ __('admin.confirm_delete_article') }}')"
-                                  class="flex-shrink-0">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="text-xs text-red-500 hover:text-red-700">
-                                    {{ __('admin.delete') }}
-                                </button>
-                            </form>
-                        </div>
-                    @endforeach
-                </div>
+                        @endforeach
+                    </div>
+                </form>
 
                 <div class="p-4 bg-gray-50 border-t border-gray-100">
                     {{ $articles->links() }}
@@ -134,4 +170,72 @@
             @endif
         </div>
     </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggleBtn = document.getElementById('bulk-toggle');
+        const bulkBar = document.getElementById('bulk-bar');
+        const selectAll = document.getElementById('select-all');
+        const checkboxes = document.querySelectorAll('.bulk-checkbox');
+        const selectedCount = document.getElementById('selected-count');
+        const bulkApply = document.getElementById('bulk-apply');
+        const bulkAction = document.getElementById('bulk-action');
+
+        if (!toggleBtn) return;
+
+        let bulkMode = false;
+
+        function updateState() {
+            const checked = document.querySelectorAll('.bulk-checkbox:checked').length;
+
+            selectedCount.textContent = `${checked} {{ __('admin.selected') }}`;
+            bulkApply.disabled = checked === 0 || !bulkAction.value;
+
+            if (selectAll) {
+                selectAll.checked = checked > 0 && checked === checkboxes.length;
+                selectAll.indeterminate = checked > 0 && checked < checkboxes.length;
+            }
+        }
+
+        function enterBulkMode() {
+            bulkMode = true;
+            bulkBar.classList.remove('hidden');
+            checkboxes.forEach(cb => cb.classList.remove('hidden'));
+            toggleBtn.textContent = '{{ __('admin.cancel') }}';
+            toggleBtn.classList.remove('bg-white', 'text-gray-700', 'border-gray-200', 'hover:bg-gray-50');
+            toggleBtn.classList.add('bg-gray-200', 'text-gray-800');
+        }
+
+        function exitBulkMode() {
+            bulkMode = false;
+            bulkBar.classList.add('hidden');
+            checkboxes.forEach(cb => {
+                cb.classList.add('hidden');
+                cb.checked = false;
+            });
+            if (selectAll) {
+                selectAll.checked = false;
+                selectAll.indeterminate = false;
+            }
+            bulkAction.value = '';
+            bulkApply.disabled = true;
+            toggleBtn.textContent = '{{ __('admin.bulk_select') }}';
+            toggleBtn.classList.add('bg-white', 'text-gray-700', 'border-gray-200', 'hover:bg-gray-50');
+            toggleBtn.classList.remove('bg-gray-200', 'text-gray-800');
+            updateState();
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            bulkMode ? exitBulkMode() : enterBulkMode();
+        });
+
+        selectAll?.addEventListener('change', () => {
+            checkboxes.forEach(cb => cb.checked = selectAll.checked);
+            updateState();
+        });
+
+        checkboxes.forEach(cb => cb.addEventListener('change', updateState));
+        bulkAction?.addEventListener('change', updateState);
+    });
+    </script>
 @endsection

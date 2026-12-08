@@ -138,12 +138,16 @@ Route::middleware(['auth', 'admin'])
         Route::resource('tags', TagController::class)->except(['show']);
 
         Route::resource('articles', AdminArticleController::class)->only(['index', 'destroy']);
+        Route::post('/articles/bulk', [AdminArticleController::class, 'bulk'])->name('articles.bulk');
 
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::patch('/users/{user}/role', [UserController::class, 'updateRole'])->name('users.role');
         Route::patch('/users/{user}/status', [UserController::class, 'updateStatus'])->name('users.status');
+        Route::post('/users/bulk', [UserController::class, 'bulk'])->name('users.bulk');
 
         Route::resource('comments', AdminCommentController::class)->only(['index', 'destroy']);
+        Route::post('/comments/bulk', [AdminCommentController::class, 'bulk'])->name('comments.bulk');
+
 
         Route::resource('media', MediaLibraryController::class)->only(['index', 'destroy']);
 
