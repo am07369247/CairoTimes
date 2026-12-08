@@ -256,4 +256,91 @@ class UserManagementTest extends TestCase
              ->get(route('authors.articles', $user))
              ->assertOk();
     }
+
+    // ═══════════════════════════════════════════════════════
+    // BULK ACTIONS
+    // ═══════════════════════════════════════════════════════
+
+    public function test_bulk_suspend_updates_multiple_users(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $users = User::factory()->count(3)->create(['status' => 'active']);
+
+        $this->actingAs($admin)->post('/admin/users/bulk', [
+            'ids'    => $users->pluck('id')->toArray(),
+            'action' => 'suspend',
+        ])->assertRedirect('/admin/users');
+
+        $this->assertEquals(3, User::where('status', 'suspended')->count());
+    }
+
+    public function test_bulk_activate_updates_multiple_users(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $users = User::factory()->count(2)->create(['status' => 'suspended']);
+
+        $this->actingAs($admin)->post('/admin/users/bulk', [
+            'ids'    => $users->pluck('id')->toArray(),
+            'action' => 'activate',
+        ]);
+
+        $this->assertEquals(3, User::where('status', 'active')->count());
+    }
+
+    public function test_bulk_cannot_suspend_self(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $otherUser = User::factory()->create(['status' => 'active']);
+
+        $this->actingAs($admin)->post('/admin/users/bulk', [
+            'ids'    => [$admin->id, $otherUser->id],
+            'action' => 'suspend',
+        ]);
+
+        $this->assertEquals('active', $admin->fresh()->status);
+        $this->assertEquals('suspended', $otherUser->fresh()->status);
+    }
+
+    public function test_bulk_requires_at_least_one_id(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)->post('/admin/users/bulk', [
+            'ids'    => [],
+            'action' => 'suspend',
+        ])->assertSessionHasErrors('ids');
+    }
+
+    public function test_bulk_rejects_invalid_action(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $user = User::factory()->create();
+
+        $this->actingAs($admin)->post('/admin/users/bulk', [
+            'ids'    => [$user->id],
+            'action' => 'delete',  // not allowed for users
+        ])->assertSessionHasErrors('action');
+    }
+
+    public function test_regular_user_cannot_bulk_users(): void
+    {
+        $user = User::factory()->create();
+        $targets = User::factory()->count(2)->create();
+
+        $this->actingAs($user)->post('/admin/users/bulk', [
+            'ids'    => $targets->pluck('id')->toArray(),
+            'action' => 'suspend',
+        ])->assertForbidden();
+    }
+
+    public function test_bulk_flash_message_includes_count(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $users = User::factory()->count(2)->create(['status' => 'active']);
+
+        $this->actingAs($admin)->post('/admin/users/bulk', [
+            'ids'    => $users->pluck('id')->toArray(),
+            'action' => 'suspend',
+        ])->assertSessionHas('status', __('admin.bulk_suspended', ['count' => 2]));
+    }
 }

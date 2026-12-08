@@ -183,4 +183,96 @@ class CommentManagementTest extends TestCase
              ->delete("/admin/comments/{$comment->id}")
              ->assertSessionHas('status', __('admin.comment_deleted'));
     }
+
+
+    // ═══════════════════════════════════════════════════════
+    // BULK ACTIONS
+    // ═══════════════════════════════════════════════════════
+
+    public function test_bulk_delete_removes_multiple_comments(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $comments = Comment::factory()->count(3)->create();
+
+        $this->actingAs($admin)->post('/admin/comments/bulk', [
+            'ids'    => $comments->pluck('id')->toArray(),
+            'action' => 'delete',
+        ])->assertRedirect('/admin/comments');
+
+        $this->assertEquals(0, Comment::count());
+    }
+
+    public function test_bulk_delete_cascades_replies(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $parent = Comment::factory()->create();
+        $reply1 = Comment::factory()->create(['parent_id' => $parent->id]);
+        $reply2 = Comment::factory()->create(['parent_id' => $parent->id]);
+
+        $this->actingAs($admin)->post('/admin/comments/bulk', [
+            'ids'    => [$parent->id],
+            'action' => 'delete',
+        ]);
+
+        $this->assertEquals(0, Comment::count());
+    }
+
+    public function test_bulk_only_deletes_selected_comments(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $toDelete = Comment::factory()->count(2)->create();
+        $toKeep = Comment::factory()->count(2)->create();
+
+        $this->actingAs($admin)->post('/admin/comments/bulk', [
+            'ids'    => $toDelete->pluck('id')->toArray(),
+            'action' => 'delete',
+        ]);
+
+        $this->assertEquals(2, Comment::count());
+        $this->assertDatabaseMissing('comments', ['id' => $toDelete[0]->id]);
+        $this->assertDatabaseHas('comments', ['id' => $toKeep[0]->id]);
+    }
+
+    public function test_bulk_requires_at_least_one_id(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)->post('/admin/comments/bulk', [
+            'ids'    => [],
+            'action' => 'delete',
+        ])->assertSessionHasErrors('ids');
+    }
+
+    public function test_bulk_rejects_invalid_action(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $comment = Comment::factory()->create();
+
+        $this->actingAs($admin)->post('/admin/comments/bulk', [
+            'ids'    => [$comment->id],
+            'action' => 'publish',  // not allowed for comments
+        ])->assertSessionHasErrors('action');
+    }
+
+    public function test_regular_user_cannot_bulk_comments(): void
+    {
+        $user = User::factory()->create();
+        $comments = Comment::factory()->count(2)->create();
+
+        $this->actingAs($user)->post('/admin/comments/bulk', [
+            'ids'    => $comments->pluck('id')->toArray(),
+            'action' => 'delete',
+        ])->assertForbidden();
+    }
+
+    public function test_bulk_flash_message_includes_count(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $comments = Comment::factory()->count(2)->create();
+
+        $this->actingAs($admin)->post('/admin/comments/bulk', [
+            'ids'    => $comments->pluck('id')->toArray(),
+            'action' => 'delete',
+        ])->assertSessionHas('status', __('admin.bulk_deleted', ['count' => 2]));
+    }
 }

@@ -209,4 +209,123 @@ class ArticleManagementTest extends TestCase
              ->delete("/admin/articles/{$article->slug}")
              ->assertSessionHas('status', __('admin.article_deleted'));
     }
+
+    // ═══════════════════════════════════════════════════════
+    // BULK ACTIONS
+    // ═══════════════════════════════════════════════════════
+
+    public function test_bulk_publish_updates_multiple_articles(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $articles = Article::factory()->count(3)->create(['status' => 'draft']);
+
+        $this->actingAs($admin)->post('/admin/articles/bulk', [
+            'ids'    => $articles->pluck('id')->toArray(),
+            'action' => 'publish',
+        ])->assertRedirect('/admin/articles');
+
+        $this->assertEquals(3, Article::where('status', 'published')->count());
+    }
+
+    public function test_bulk_delete_removes_articles(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $articles = Article::factory()->count(3)->create();
+
+        $this->actingAs($admin)->post('/admin/articles/bulk', [
+            'ids'    => $articles->pluck('id')->toArray(),
+            'action' => 'delete',
+        ]);
+
+        $this->assertEquals(0, Article::count());
+    }
+
+    public function test_bulk_delete_cascades_media(): void
+    {
+        Storage::fake('public');
+        $admin = User::factory()->admin()->create();
+
+        Storage::disk('public')->put('media/test.jpg', 'fake');
+
+        $media = Media::create([
+            'article_id' => null, 'position' => 0, 'type' => 'image', 'disk' => 'public',
+            'path' => 'media/test.jpg', 'original_name' => 'test.jpg',
+            'mime_type' => 'image/jpeg', 'size' => 100,
+        ]);
+
+        $article = Article::factory()->create([
+            'content' => "Content [[media:{$media->id}]] more",
+        ]);
+
+        $this->actingAs($admin)->post('/admin/articles/bulk', [
+            'ids'    => [$article->id],
+            'action' => 'delete',
+        ]);
+
+        Storage::disk('public')->assertMissing('media/test.jpg');
+        $this->assertDatabaseMissing('media', ['id' => $media->id]);
+    }
+
+    public function test_bulk_requires_at_least_one_id(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)->post('/admin/articles/bulk', [
+            'ids'    => [],
+            'action' => 'publish',
+        ])->assertSessionHasErrors('ids');
+    }
+
+    public function test_bulk_rejects_invalid_action(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $article = Article::factory()->create();
+
+        $this->actingAs($admin)->post('/admin/articles/bulk', [
+            'ids'    => [$article->id],
+            'action' => 'hack',
+        ])->assertSessionHasErrors('action');
+    }
+
+    public function test_bulk_rejects_nonexistent_ids(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)->post('/admin/articles/bulk', [
+            'ids'    => [99999],
+            'action' => 'delete',
+        ])->assertSessionHasErrors('ids.0');
+    }
+
+    public function test_regular_user_cannot_bulk_articles(): void
+    {
+        $user = User::factory()->create();
+        $articles = Article::factory()->count(2)->create();
+
+        $this->actingAs($user)->post('/admin/articles/bulk', [
+            'ids'    => $articles->pluck('id')->toArray(),
+            'action' => 'delete',
+        ])->assertForbidden();
+    }
+
+    public function test_guest_cannot_bulk_articles(): void
+    {
+        $articles = Article::factory()->count(2)->create();
+
+        $this->post('/admin/articles/bulk', [
+            'ids'    => $articles->pluck('id')->toArray(),
+            'action' => 'delete',
+        ])->assertRedirect('/login');
+    }
+
+    public function test_bulk_flash_message_includes_count(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $articles = Article::factory()->count(2)->create(['status' => 'draft']);
+
+        $this->actingAs($admin)->post('/admin/articles/bulk', [
+            'ids'    => $articles->pluck('id')->toArray(),
+            'action' => 'publish',
+        ])->assertSessionHas('status', __('admin.bulk_published', ['count' => 2]));
+    }
 }
