@@ -127,50 +127,64 @@
                             {{ __('admin.apply') }}
                         </button>
                     </div>
+                </form>
 
-                    {{-- Rows --}}
-                    <div class="divide-y divide-gray-100">
-                        @foreach ($articles as $article)
-                            <div class="p-4 hover:bg-gray-50 transition flex items-center gap-4">
-                                <input type="checkbox" name="ids[]" value="{{ $article->id }}"
-                                       class="bulk-checkbox hidden rounded border-gray-300 text-red-600 focus:ring-red-500 flex-shrink-0">
+                {{-- Rows --}}
+                <div class="divide-y divide-gray-100">
+                    @foreach ($articles as $article)
+                        <div class="p-4 hover:bg-gray-50 transition flex items-center gap-4">
+                            <input type="checkbox" name="ids[]" value="{{ $article->id }}"
+                                   form="bulk-form"
+                                   class="bulk-checkbox hidden rounded border-gray-300 text-red-600 focus:ring-red-500 flex-shrink-0">
 
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex items-center gap-2 mb-1 flex-wrap">
-                                        <a href="{{ route('articles.show', $article) }}"
-                                           target="_blank"
-                                           class="text-sm font-semibold text-gray-900 hover:text-red-700 truncate">
-                                            {{ $article->title }}
-                                        </a>
-                                        <span @class([
-                                            'text-[10px] px-2 py-0.5 rounded-full font-semibold flex-shrink-0',
-                                            'bg-green-100 text-green-700' => $article->status === 'published',
-                                            'bg-yellow-100 text-yellow-700' => $article->status === 'draft',
-                                            'bg-gray-100 text-gray-600' => $article->status === 'archived',
-                                        ])>
-                                            {{ __('articles.status_' . $article->status) }}
-                                        </span>
-                                    </div>
-
-                                    <div class="text-xs text-gray-500 flex items-center gap-2 flex-wrap">
-                                        <span>{{ $article->author->firstname }} {{ $article->author->lastname }}</span>
-                                        @if ($article->category)
-                                            <span>·</span>
-                                            <span>{{ $article->category->name }}</span>
-                                        @endif
-                                        <span>·</span>
-                                        <span>{{ $article->created_at->diffForHumans() }}</span>
-                                    </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center gap-2 mb-1 flex-wrap">
+                                    <a href="{{ route('articles.show', $article) }}"
+                                       target="_blank"
+                                       class="text-sm font-semibold text-gray-900 hover:text-red-700 truncate">
+                                        {{ $article->title }}
+                                    </a>
+                                    <span @class([
+                                        'text-[10px] px-2 py-0.5 rounded-full font-semibold flex-shrink-0',
+                                        'bg-green-100 text-green-700' => $article->status === 'published',
+                                        'bg-yellow-100 text-yellow-700' => $article->status === 'draft',
+                                        'bg-gray-100 text-gray-600' => $article->status === 'archived',
+                                    ])>
+                                        {{ __('articles.status_' . $article->status) }}
+                                    </span>
                                 </div>
 
+                                <div class="text-xs text-gray-500 flex items-center gap-2 flex-wrap">
+                                    <span>{{ $article->author->firstname }} {{ $article->author->lastname }}</span>
+                                    @if ($article->category)
+                                        <span>·</span>
+                                        <span>{{ $article->category->name }}</span>
+                                    @endif
+                                    <span>·</span>
+                                    <span>{{ $article->created_at->diffForHumans() }}</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 flex-shrink-0 leading-none">
                                 <a href="{{ route('articles.edit', $article) }}"
-                                   class="text-xs text-gray-500 hover:text-red-600 font-semibold flex-shrink-0">
+                                   class="text-xs text-gray-500 hover:text-red-600 font-semibold leading-none">
                                     {{ __('admin.edit') }}
                                 </a>
+
+                                <form method="POST"
+                                      action="{{ route('admin.articles.destroy', $article) }}"
+                                      onsubmit="return confirm('{{ __('admin.confirm_delete_article') }}')"
+                                      class="inline-flex items-center leading-none">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit"
+                                            class="text-xs leading-none text-red-500 hover:text-red-700 font-semibold">
+                                        {{ __('admin.delete') }}
+                                    </button>
+                                </form>
                             </div>
-                        @endforeach
-                    </div>
-                </form>
+                        </div>
+                    @endforeach
+                </div>
 
                 <div class="p-4 bg-gray-50 border-t border-gray-100">
                     {{ $articles->links() }}
