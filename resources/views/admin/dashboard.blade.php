@@ -456,22 +456,22 @@
 
             Chart.defaults.font.family = "'Cairo', system-ui, sans-serif";
             Chart.defaults.font.size = 11;
-            Chart.defaults.color = '#6b7280';
+            Chart.defaults.color = '#71717a';
 
             const colors = {
-                red: '#dc2626',
-                amber: '#f59e0b',
-                emerald: '#10b981',
-                blue: '#3b82f6',
+                red: '#f43f5e',
+                amber: '#ec4899',
+                emerald: '#34d399',
+                blue: '#60a5fa',
                 purple: '#8b5cf6',
                 pink: '#ec4899',
-                gray: '#9ca3af',
+                gray: '#71717a',
             };
 
             const tooltip = {
-                backgroundColor: '#111827',
-                titleColor: '#f9fafb',
-                bodyColor: '#e5e7eb',
+                backgroundColor: '#14141b',
+                titleColor: '#f4f4f5',
+                bodyColor: '#a1a1aa',
                 padding: 10,
                 cornerRadius: 8,
                 boxPadding: 4,
@@ -593,7 +593,7 @@
                             y: {
                                 beginAtZero: true,
                                 ticks: { precision: 0 },
-                                grid: { color: 'rgba(107, 114, 128, 0.12)' },
+                                grid: { color: 'rgba(255, 255, 255, 0.06)' },
                                 border: { display: false },
                             },
                         },
@@ -616,7 +616,7 @@
                         labels: empty ? [@json(__('admin.chart_no_data'))] : labels,
                         datasets: [{
                             data: empty ? [1] : values,
-                            backgroundColor: empty ? ['#e5e7eb'] : palette,
+                            backgroundColor: empty ? ['#26262f'] : palette,
                             borderWidth: 0,
                             hoverOffset: empty ? 0 : 6,
                         }],
@@ -688,7 +688,7 @@
                             x: {
                                 beginAtZero: true,
                                 ticks: { precision: 0 },
-                                grid: { color: 'rgba(107, 114, 128, 0.12)' },
+                                grid: { color: 'rgba(255, 255, 255, 0.06)' },
                                 border: { display: false },
                             },
                             y: {

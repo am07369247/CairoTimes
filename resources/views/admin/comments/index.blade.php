@@ -144,6 +144,7 @@
 
                                         <a href="{{ route('articles.show', $comment->article) }}"
                                            target="_blank"
+                                           title="{{ $comment->article->title }}"
                                            class="text-red-600 hover:underline truncate max-w-[200px]">
                                             {{ Str::limit($comment->article->title, 40) }}
                                         </a>
@@ -159,7 +160,7 @@
                                         @endif
                                     </div>
 
-                                    <p class="text-sm text-gray-800 leading-relaxed line-clamp-3">
+                                    <p class="text-sm text-gray-800 leading-relaxed line-clamp-3" title="{{ $comment->content }}">
                                         {{ $comment->content }}
                                     </p>
                                 </div>
@@ -178,7 +179,7 @@
 
                                     @can('delete', $comment)
                                         <form method="POST" action="{{ route('admin.comments.destroy', $comment) }}"
-                                              onsubmit="return confirm('{{ __('admin.confirm_delete_comment') }}')">
+                                              data-confirm="{{ __('admin.confirm_delete_comment') }}">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"

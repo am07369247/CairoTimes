@@ -130,7 +130,7 @@
 
                                 <form method="POST"
                                       action="{{ route('admin.media.destroy', $item) }}"
-                                      onsubmit="return confirm('{{ __('admin.media_confirm_delete') }}')">
+                                      data-confirm="{{ __('admin.media_confirm_delete') }}">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"

@@ -61,7 +61,7 @@
                                         {{ $index + 1 }}
                                     </div>
                                     <div class="flex-1 min-w-0">
-                                        <div class="text-sm font-semibold text-gray-900 group-hover:text-red-700 transition truncate">
+                                        <div class="text-sm font-semibold text-gray-900 group-hover:text-red-700 transition truncate" title="{{ $article->title }}">
                                             {{ $article->title }}
                                         </div>
                                         <div class="text-[11px] text-gray-500">
@@ -97,7 +97,7 @@
                                         {{ mb_substr($user->firstname, 0, 1) }}{{ mb_substr($user->lastname, 0, 1) }}
                                     </div>
                                     <div class="flex-1 min-w-0">
-                                        <div class="text-sm font-semibold text-gray-900 group-hover:text-red-700 transition truncate">
+                                        <div class="text-sm font-semibold text-gray-900 group-hover:text-red-700 transition truncate" title="{{ $user->firstname }} {{ $user->lastname }}">
                                             {{ $user->firstname }} {{ $user->lastname }}
                                         </div>
                                         <div class="text-[11px] text-gray-500">

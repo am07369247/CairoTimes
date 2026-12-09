@@ -131,7 +131,7 @@
                     <div class="divide-y divide-gray-100">
                         @foreach ($users as $user)
                             <div class="p-4 hover:bg-gray-50 transition">
-                                <div class="flex items-start gap-3">
+                                <div class="flex flex-wrap items-start gap-3">
 
                                   {{-- Checkbox  --}}
                                     @if ($user->id !== auth()->id())
@@ -151,10 +151,11 @@
                                     </div>
 
                                     {{-- Info --}}
-                                    <div class="flex-1 min-w-0">
+                                    <div class="min-w-0 flex-1 basis-[220px]">
                                         <div class="flex items-center gap-2 flex-wrap mb-1">
                                             <a href="{{ route('authors.show', $user) }}"
                                                target="_blank"
+                                               title="{{ $user->firstname }} {{ $user->lastname }}"
                                                class="font-semibold text-gray-900 text-sm hover:text-red-700 transition">
                                                 {{ $user->firstname }} {{ $user->lastname }}
                                             </a>
@@ -175,7 +176,7 @@
                                         </div>
 
                                         <div class="text-xs text-gray-500 flex items-center gap-2 flex-wrap">
-                                            <span>{{ $user->email }}</span>
+                                            <span title="{{ $user->email }}">{{ $user->email }}</span>
                                             <span>·</span>
                                             <span>{{ $user->articles_count }} {{ __('admin.articles_label') }}</span>
                                             <span>·</span>
@@ -184,7 +185,7 @@
                                     </div>
 
                                     {{-- Actions --}}
-                                    <div class="flex items-center gap-2 flex-shrink-0 flex-wrap justify-end">
+                                    <div class="flex w-full flex-wrap items-center justify-end gap-2 border-t border-gray-100 pt-3 xl:w-auto xl:flex-shrink-0 xl:border-0 xl:pt-0">
 
                                         <a href="{{ route('authors.show', $user) }}"
                                            target="_blank"

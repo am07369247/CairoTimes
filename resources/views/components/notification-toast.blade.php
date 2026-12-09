@@ -65,7 +65,7 @@
 
                     const link = row.querySelector('a');
                     if (link) {
-                        link.classList.remove('bg-red-50/30');
+                        link.classList.remove('bg-pink-500/5');
                     }
 
                     const form = row.querySelector('form[data-mark-read-form]');
@@ -119,7 +119,7 @@
 
             function showToast(notification) {
                 const toast = document.createElement('div');
-                toast.className = 'pointer-events-auto relative w-full max-w-md overflow-hidden rounded-2xl border border-amber-400/25 bg-[#1a0705]/95 text-amber-50 opacity-0 -translate-y-2 shadow-2xl shadow-black/50 backdrop-blur-xl transition duration-300';
+                toast.className = 'pointer-events-auto relative w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#101015]/95 text-zinc-100 opacity-0 -translate-y-2 shadow-2xl shadow-black/50 backdrop-blur-xl transition duration-300';
                 toast.setAttribute('role', 'status');
 
                 const link = document.createElement('a');
@@ -127,7 +127,7 @@
                 link.className = 'flex items-start gap-3 px-4 py-3 pe-10';
 
                 const icon = document.createElement('span');
-                icon.className = 'mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-amber-400/20 bg-gradient-to-br from-red-700 to-red-950 text-lg';
+                icon.className = 'mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/10 bg-gradient-to-br from-pink-500/25 to-violet-500/25 text-lg';
                 icon.setAttribute('aria-hidden', 'true');
                 icon.textContent = notification.data && notification.data.type === 'new_reaction'
                     ? (reactionEmojis[notification.data.reaction_type] || '❤️')
@@ -137,13 +137,13 @@
                 body.className = 'min-w-0 flex-1';
 
                 const message = document.createElement('span');
-                message.className = 'block text-sm leading-6 text-amber-50';
+                message.className = 'block text-sm leading-6 text-zinc-100';
                 message.textContent = notification.message
                     || (notification.data && notification.data.actor_name)
                     || newText;
 
                 const time = document.createElement('span');
-                time.className = 'mt-0.5 block text-[11px] text-amber-200/50';
+                time.className = 'mt-0.5 block text-[11px] text-zinc-500';
                 time.textContent = notification.created_at || '';
 
                 body.appendChild(message);
@@ -153,7 +153,7 @@
 
                 const close = document.createElement('button');
                 close.type = 'button';
-                close.className = 'absolute end-2 top-2 grid h-7 w-7 place-items-center rounded-full text-lg leading-none text-amber-200/60 transition hover:bg-white/10 hover:text-amber-100';
+                close.className = 'absolute end-2 top-2 grid h-7 w-7 place-items-center rounded-full text-lg leading-none text-zinc-500 transition hover:bg-white/10 hover:text-white';
                 close.setAttribute('aria-label', dismissText);
                 close.textContent = '×';
                 close.addEventListener('click', function (event) {
@@ -163,7 +163,7 @@
                 });
 
                 const progress = document.createElement('span');
-                progress.className = 'notification-toast-progress absolute bottom-0 start-0 h-0.5 w-full bg-gradient-to-r from-amber-400 via-red-500 to-amber-400';
+                progress.className = 'notification-toast-progress absolute bottom-0 start-0 h-0.5 w-full bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-500';
                 progress.setAttribute('aria-hidden', 'true');
 
                 toast.appendChild(link);

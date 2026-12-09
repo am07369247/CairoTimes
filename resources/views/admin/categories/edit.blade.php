@@ -54,14 +54,14 @@
                         {{ __('admin.cancel') }}
                     </a>
                     <button type="submit"
-                            class="flex-1 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-bold py-3 rounded-lg shadow-lg shadow-red-500/30 transition transform hover:-translate-y-0.5">
+                            class="flex-1 bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-400 hover:to-violet-500 text-white font-bold py-3 rounded-lg shadow-lg shadow-pink-500/30 transition transform hover:-translate-y-0.5">
                         {{ __('admin.save') }}
                     </button>
                 </div>
             </form>
 
             <form method="POST" action="{{ route('admin.categories.destroy', $category) }}"
-                  onsubmit="return confirm('{{ __('admin.confirm_delete_category') }}')"
+                  data-confirm="{{ __('admin.confirm_delete_category') }}"
                   class="px-7 pb-6 -mt-2">
                 @csrf
                 @method('DELETE')

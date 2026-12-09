@@ -13,7 +13,7 @@ class TagManagementTest extends TestCase
 
     public function test_guest_cannot_access_tags(): void
     {
-        $this->get('/admin/tags')->assertForbidden();
+        $this->get('/admin/tags')->assertRedirect('/login');
     }
 
     public function test_regular_user_cannot_access_tags(): void

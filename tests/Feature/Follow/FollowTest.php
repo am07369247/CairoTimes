@@ -16,7 +16,7 @@ class FollowTest extends TestCase
     {
         $target = User::factory()->create();
 
-        $this->post("/users/{$target->id}/follow")
+        $this->post("/users/{$target->username}/follow")
              ->assertRedirect('/login');
 
         $this->assertDatabaseCount('follows', 0);
@@ -28,7 +28,7 @@ class FollowTest extends TestCase
         $target = User::factory()->create();
 
         $this->actingAs($user)
-             ->post("/users/{$target->id}/follow")
+             ->post("/users/{$target->username}/follow")
              ->assertForbidden();
 
         $this->assertDatabaseCount('follows', 0);
@@ -40,7 +40,7 @@ class FollowTest extends TestCase
         $target = User::factory()->create();
 
         $this->actingAs($user)
-             ->post("/users/{$target->id}/follow")
+             ->post("/users/{$target->username}/follow")
              ->assertRedirect();
 
         $this->assertDatabaseHas('follows', [
@@ -54,7 +54,7 @@ class FollowTest extends TestCase
         $user = User::factory()->create(['email_verified_at' => now()]);
 
         $this->actingAs($user)
-             ->post("/users/{$user->id}/follow")
+             ->post("/users/{$user->username}/follow")
              ->assertForbidden();
 
         $this->assertDatabaseCount('follows', 0);
@@ -70,7 +70,7 @@ class FollowTest extends TestCase
         ]);
 
         $this->actingAs($user)
-             ->post("/users/{$target->id}/follow");
+             ->post("/users/{$target->username}/follow");
 
         $this->assertDatabaseCount('follows', 0);
     }

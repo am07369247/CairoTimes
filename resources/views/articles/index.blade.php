@@ -11,104 +11,151 @@
         $initials = fn ($u) => mb_substr($u->firstname, 0, 1) . mb_substr($u->lastname, 0, 1);
     @endphp
 
-    <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-        <section class="mb-10 text-center fade-up">
-            <div class="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-2xl border border-amber-400/30 bg-gradient-to-br from-red-700/80 to-red-950/90 text-4xl text-amber-300 shadow-lg shadow-black/40">☥</div>
-            <h1 class="mt-2 font-display text-3xl font-bold tracking-widest text-amber-400 sm:text-5xl">CAIRO<span class="text-orange-200">TIMES</span></h1>
-            <p class="mx-auto mt-3 max-w-xl text-sm leading-7 text-amber-100/55">{{ __('articles.subtitle') }}</p>
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
 
-            @if (auth()->check() && auth()->user()->hasVerifiedEmail())
-                <a href="{{ route('articles.create') }}" class="mt-6 inline-flex items-center gap-2 rounded-xl border border-amber-400/30 bg-gradient-to-r from-red-700 to-red-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-red-950/50 transition hover:-translate-y-0.5 hover:from-red-600 hover:to-red-500">
-                    <span class="text-base leading-none">+</span> {{ __('articles.write') }}
+        {{-- Header --}}
+        <section class="fade-up">
+            <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                    <p class="section-label">{{ __('articles.latest') }}</p>
+                    <h1 class="mt-4 font-display text-4xl font-bold tracking-tight text-white sm:text-6xl">
+                        {{ __('articles.title') }}
+                    </h1>
+                    <p class="mt-4 max-w-2xl text-base leading-8 text-zinc-500">
+                        {{ __('articles.subtitle') }}
+                    </p>
+                </div>
+            </div>
+
+            {{-- Category filter --}}
+            <nav class="mt-9 flex flex-wrap gap-2" aria-label="{{ __('articles.field_category') }}">
+                @php $allActive = ! $isFiltered; @endphp
+                <a href="{{ route('articles.index') }}" @class([
+                    'pill',
+                    'border-pink-500/30 bg-pink-500/10 text-pink-200' => $allActive,
+                ])>
+                    {{ __('articles.all') }}
                 </a>
-            @endif
+
+                @foreach ($categories as $category)
+                    @php $active = request('category') == $category->id; @endphp
+                    <a href="{{ route('articles.index', ['category' => $category->id]) }}" @class([
+                        'pill',
+                        'border-pink-500/30 bg-pink-500/10 text-pink-200' => $active,
+                    ])>
+                        {{ $category->name }}
+                        <span class="text-[10px] opacity-50">{{ $category->articles_count }}</span>
+                    </a>
+                @endforeach
+            </nav>
         </section>
 
-        <nav class="mb-10 flex flex-wrap justify-center gap-2" aria-label="{{ __('articles.field_category') }}">
-            @php $allActive = ! $isFiltered; @endphp
-            <a href="{{ route('articles.index') }}" @class(['rounded-full border px-4 py-1.5 text-xs font-semibold transition', 'border-amber-400/40 bg-gradient-to-r from-red-700 to-red-600 text-white shadow-md shadow-red-950/40' => $allActive, 'border-amber-400/15 bg-black/25 text-amber-100/60 hover:border-amber-400/30 hover:text-amber-100' => ! $allActive])>
-                {{ __('articles.all') }}
-            </a>
-            @foreach ($categories as $category)
-                @php $active = request('category') == $category->id; @endphp
-                <a href="{{ route('articles.index', ['category' => $category->id]) }}" @class(['rounded-full border px-4 py-1.5 text-xs font-semibold transition', 'border-amber-400/40 bg-gradient-to-r from-red-700 to-red-600 text-white shadow-md shadow-red-950/40' => $active, 'border-amber-400/15 bg-black/25 text-amber-100/60 hover:border-amber-400/30 hover:text-amber-100' => ! $active])>
-                    {{ $category->name }} <span class="ms-1 opacity-60">{{ $category->articles_count }}</span>
-                </a>
-            @endforeach
-        </nav>
-
         @if ($articles->isEmpty())
-            <div class="rounded-2xl border border-amber-400/15 bg-red-950/25 px-6 py-16 text-center backdrop-blur">
-                <h2 class="font-display text-2xl font-bold text-amber-100">{{ __('articles.empty') }}</h2>
-                @if (auth()->check() && auth()->user()->hasVerifiedEmail())
-                    <a href="{{ route('articles.create') }}" class="mt-5 inline-flex rounded-xl border border-amber-400/30 bg-gradient-to-r from-red-700 to-red-600 px-5 py-2.5 text-sm font-bold text-white transition hover:from-red-600 hover:to-red-500">
-                        {{ __('articles.start_writing') }}
-                    </a>
-                @endif
+            <div class="surface mt-10 rounded-3xl px-6 py-20 text-center fade-up">
+                <span class="mx-auto grid h-16 w-16 place-items-center rounded-2xl border border-white/10 bg-gradient-to-br from-pink-500/15 to-violet-500/10 text-pink-300">
+                    <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+                    </svg>
+                </span>
+                <h2 class="mt-5 font-display text-2xl font-bold text-white">{{ __('articles.empty') }}</h2>
             </div>
         @else
+            {{-- Featured story --}}
             @if ($articles->onFirstPage() && ! $isFiltered)
-                <article class="mb-10 rounded-2xl border border-amber-400/25 bg-gradient-to-br from-red-950/45 via-black/30 to-black/40 p-6 shadow-2xl shadow-black/40 backdrop-blur fade-up sm:p-9">
-                    <div class="flex flex-wrap items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em]">
-                        <span class="rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 text-amber-300">{{ __('articles.featured') }}</span>
+                <article class="group relative mt-10 overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0f0f15] p-6 fade-up sm:p-10">
+                    <div class="pointer-events-none absolute -end-24 -top-24 h-72 w-72 rounded-full bg-pink-500/10 blur-3xl transition group-hover:bg-pink-500/15"></div>
+                    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-pink-500/40 to-transparent"></div>
+
+                    <div class="relative flex flex-wrap items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em]">
+                        <span class="rounded-md border border-pink-500/25 bg-pink-500/10 px-2.5 py-1 text-pink-300">{{ __('articles.featured') }}</span>
                         @if ($featured->category)
-                            <span class="text-amber-400">{{ $featured->category->name }}</span>
+                            <a href="{{ route('articles.index', ['category' => $featured->category->id]) }}" class="text-zinc-500 transition hover:text-zinc-300">
+                                {{ $featured->category->name }}
+                            </a>
                         @endif
+                        <span class="text-zinc-700">/</span>
+                        <span class="text-zinc-600">{{ $featured->created_at->format('M d, Y') }}</span>
                     </div>
 
-                    <h2 class="mt-4 font-display text-2xl font-bold leading-snug text-amber-100 sm:text-4xl">
-                        <a href="{{ route('articles.show', $featured) }}" class="transition hover:text-amber-300">{{ $featured->title }}</a>
+                    <h2 class="relative mt-5 max-w-3xl font-display text-3xl font-bold leading-tight text-white transition group-hover:text-pink-100 sm:text-5xl">
+                        <a href="{{ route('articles.show', $featured) }}">{{ $featured->title }}</a>
                     </h2>
 
-                    <p class="mt-3 line-clamp-3 max-w-3xl text-sm leading-7 text-amber-100/60">{{ $plain($featured->content) }}</p>
+                    <p class="relative mt-4 max-w-3xl text-sm leading-8 text-zinc-500 sm:text-base">
+                        {{ $plain($featured->content) }}
+                    </p>
 
-                    <div class="mt-6 flex items-center justify-between border-t border-amber-400/10 pt-4 text-xs">
+                    <div class="relative mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.07] pt-5">
                         <div class="flex items-center gap-3">
-                            <span class="grid h-8 w-8 place-items-center rounded-full border border-amber-400/40 bg-red-900/70 text-[11px] font-bold text-amber-300">{{ $initials($featured->author) }}</span>
+                            <span class="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-gradient-to-br from-pink-500/20 to-violet-500/20 text-[11px] font-bold text-pink-200">
+                                {{ $initials($featured->author) }}
+                            </span>
                             <div>
-                               <div class="flex items-center gap-2 flex-wrap">
-                                    <p class="font-semibold text-amber-100">
-                                        {{ $featured->author->firstname }} {{ $featured->author->lastname }}
-                                    </p>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <p class="text-sm font-semibold text-zinc-200">{{ $featured->author->firstname }} {{ $featured->author->lastname }}</p>
                                     <x-follow-button :user="$featured->author" />
                                 </div>
-                                <p class="text-amber-100/40">{{ $featured->created_at->format('M d, Y') }}</p>
+                                <p class="text-xs text-zinc-600">{{ $featured->created_at->format('M d, Y') }}</p>
                             </div>
                         </div>
-                        <a href="{{ route('articles.show', $featured) }}" class="font-semibold text-amber-300 transition hover:text-amber-200">→</a>
+
+                        <a href="{{ route('articles.show', $featured) }}" class="inline-flex items-center gap-2 text-sm font-semibold text-pink-400 transition hover:text-pink-300">
+                            {{ __('feed.read_story') }}
+                            <svg class="h-4 w-4 transition group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </a>
                     </div>
                 </article>
             @endif
 
-            <section class="fade-up">
-                <div class="mb-4 flex items-center justify-between border-b border-amber-400/10 pb-3">
-                    <h2 class="text-[10px] font-bold uppercase tracking-[0.25em] text-amber-300/80">{{ __('articles.latest') }}</h2>
-                    <span class="text-xs text-amber-100/35">{{ $articles->total() }} {{ __('articles.stories') }}</span>
+            {{-- Latest stories --}}
+            <section class="mt-12 fade-up">
+                <div class="mb-5 flex items-center justify-between gap-3">
+                    <p class="section-label">{{ __('articles.latest') }}</p>
+                    <span class="text-xs text-zinc-600">{{ $articles->total() }} {{ __('articles.stories') }}</span>
                 </div>
 
-                <div class="space-y-3">
+                <div class="grid gap-3">
                     @foreach ($articles as $article)
                         @continue($articles->onFirstPage() && ! $isFiltered && $loop->first)
 
-                        <article class="group rounded-2xl border border-amber-400/10 bg-black/25 p-5 transition hover:border-amber-400/30 hover:bg-black/40 sm:p-6">
-                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                                <div class="flex items-center gap-3">
-                                    @if ($article->category)
-                                        <a href="{{ route('articles.index', ['category' => $article->category->id]) }}" class="font-semibold uppercase tracking-[0.18em] text-amber-400 hover:text-amber-300">{{ $article->category->name }}</a>
-                                    @endif
-                                    <span class="text-amber-100/35">{{ $article->created_at->format('M d, Y') }}</span>
+                        <article class="surface surface-hover group rounded-2xl p-5 sm:p-6">
+                            <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em]">
+                                        @if ($article->category)
+                                            <a href="{{ route('articles.index', ['category' => $article->category->id]) }}" class="text-pink-400 transition hover:text-pink-300">
+                                                {{ $article->category->name }}
+                                            </a>
+                                            <span class="text-zinc-700">/</span>
+                                        @endif
+                                        <span class="text-zinc-600">{{ $article->created_at->format('M d, Y') }}</span>
+                                    </div>
+
+                                    <h3 class="mt-2.5 font-display text-xl font-bold leading-snug text-white transition group-hover:text-pink-100 sm:text-2xl">
+                                        <a href="{{ route('articles.show', $article) }}">{{ $article->title }}</a>
+                                    </h3>
+
+                                    <p class="mt-2 line-clamp-2 text-sm leading-7 text-zinc-500">
+                                        {{ $plain($article->content) }}
+                                    </p>
+
+                                    <div class="mt-4 flex items-center gap-2.5 text-xs text-zinc-500">
+                                        <span class="grid h-7 w-7 place-items-center rounded-full border border-white/10 bg-gradient-to-br from-pink-500/15 to-violet-500/15 text-[10px] font-bold text-pink-200">
+                                            {{ $initials($article->author) }}
+                                        </span>
+                                        <span>{{ $article->author->firstname }} {{ $article->author->lastname }}</span>
+                                        <x-follow-button :user="$article->author" />
+                                    </div>
                                 </div>
-                            </div>
 
-                            <h3 class="mt-2.5 font-display text-xl font-bold text-amber-100 transition group-hover:text-amber-300 sm:text-2xl">
-                                <a href="{{ route('articles.show', $article) }}">{{ $article->title }}</a>
-                            </h3>
-
-                            <p class="mt-2 line-clamp-2 text-sm leading-7 text-amber-100/55">{{ $plain($article->content) }}</p>
-
-                            <div class="mt-4 flex items-center gap-2.5 text-xs text-amber-100/50">
-                                <span class="grid h-6 w-6 place-items-center rounded-full border border-amber-400/30 bg-red-900/60 text-[10px] font-bold text-amber-300">{{ $initials($article->author) }}</span>
-                                <span>{{ $article->author->firstname }} {{ $article->author->lastname }}</span>
+                                <a href="{{ route('articles.show', $article) }}"
+                                   class="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/[0.07] bg-white/[0.02] text-zinc-500 transition group-hover:border-pink-500/25 group-hover:text-pink-300">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                    </svg>
+                                </a>
                             </div>
                         </article>
                     @endforeach
@@ -116,15 +163,21 @@
 
                 @if ($articles->hasPages())
                     @php $paginator = $articles->withQueryString(); @endphp
-                    <nav class="mt-10 flex items-center justify-center gap-1.5" aria-label="Pagination">
+                    <nav class="mt-9 flex items-center justify-center gap-1.5" aria-label="Pagination">
                         @if (! $paginator->onFirstPage())
-                            <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="grid h-9 min-w-9 place-items-center rounded-lg border border-amber-400/15 px-3 text-xs text-amber-100/70 hover:border-amber-400/40">‹</a>
+                            <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="grid h-9 min-w-9 place-items-center rounded-lg border border-white/[0.07] px-3 text-xs text-zinc-500 transition hover:border-white/15 hover:text-white">‹</a>
                         @endif
+
                         @foreach ($paginator->getUrlRange(max(1, $paginator->currentPage() - 2), min($paginator->lastPage(), $paginator->currentPage() + 2)) as $page => $url)
-                            <a href="{{ $url }}" @class(['grid h-9 min-w-9 place-items-center rounded-lg border px-3 text-xs transition', 'border-amber-400/40 bg-gradient-to-r from-red-700 to-red-600 font-bold text-white' => $page == $paginator->currentPage(), 'border-amber-400/15 text-amber-100/65 hover:border-amber-400/40' => $page != $paginator->currentPage()])>{{ $page }}</a>
+                            <a href="{{ $url }}" @class([
+                                'grid h-9 min-w-9 place-items-center rounded-lg border px-3 text-xs transition',
+                                'border-pink-500/30 bg-pink-500/10 font-bold text-pink-200' => $page == $paginator->currentPage(),
+                                'border-white/[0.07] text-zinc-500 hover:border-white/15 hover:text-white' => $page != $paginator->currentPage(),
+                            ])>{{ $page }}</a>
                         @endforeach
+
                         @if ($paginator->hasMorePages())
-                            <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="grid h-9 min-w-9 place-items-center rounded-lg border border-amber-400/15 px-3 text-xs text-amber-100/70 hover:border-amber-400/40">›</a>
+                            <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="grid h-9 min-w-9 place-items-center rounded-lg border border-white/[0.07] px-3 text-xs text-zinc-500 transition hover:border-white/15 hover:text-white">›</a>
                         @endif
                     </nav>
                 @endif

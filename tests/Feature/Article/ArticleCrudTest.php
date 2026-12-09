@@ -184,11 +184,11 @@ class ArticleCrudTest extends TestCase
 
         $response = $this->get(route('articles.show', $article));
 
-        // Tags are stripped by strip_tags() — no script tag in output
-        $response->assertDontSee('<script>');
+        // The raw script tag is never emitted, so it cannot execute.
+        $response->assertDontSee('<script>alert("xss")</script>', false);
 
-        // The remaining text is visible (tag removed, content preserved)
-        $response->assertSee('Safe content here.', false);
+        // The content is HTML-escaped and the safe text remains visible.
+        $response->assertSee('&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;Safe content here.', false);
     }
     public function test_index_filters_by_category(): void
     {

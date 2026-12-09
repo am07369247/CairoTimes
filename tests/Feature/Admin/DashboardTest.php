@@ -16,7 +16,7 @@ class DashboardTest extends TestCase
 
     public function test_guest_cannot_access_dashboard(): void
     {
-        $this->get('/admin')->assertForbidden();
+        $this->get('/admin')->assertRedirect('/login');
     }
 
     public function test_regular_user_cannot_access_dashboard(): void
@@ -43,10 +43,17 @@ class DashboardTest extends TestCase
 
         $admin = User::factory()->admin()->create();
         User::factory()->count(4)->create();
-        Category::factory()->count(2)->create();
+        $categories = Category::factory()->count(2)->create();
         Tag::factory()->count(3)->create();
-        Article::factory()->published()->count(2)->create();
-        Article::factory()->count(3)->create(['status' => 'draft']);
+        Article::factory()->published()->count(2)->create([
+            'user_id' => $admin->id,
+            'category_id' => $categories->first()->id,
+        ]);
+        Article::factory()->count(3)->create([
+            'user_id' => $admin->id,
+            'category_id' => $categories->first()->id,
+            'status' => 'draft',
+        ]);
 
         $this->actingAs($admin)
              ->get('/admin')
@@ -54,8 +61,6 @@ class DashboardTest extends TestCase
              // Check that the page has a variable called stats.
              // then get that stuff inserted is correct in dashboard.
              ->assertViewHas('stats', function ($stats) {
-                    dd($stats);
-
                  return $stats['users']      === 5
                      && $stats['articles']   === 5
                      && $stats['published']  === 2

@@ -1,237 +1,132 @@
-
 @extends('layouts.guest')
 
 @section('title', __('auth.profile_title') . ' — CairoTimes')
 
 @section('content')
 
-<div class="min-h-screen w-full flex items-center justify-center px-4 py-10">
-    <div class="w-full max-w-2xl mx-auto fade-up">
+<div class="w-full max-w-3xl py-6 fade-up">
 
-        {{-- Brand --}}
-        <div class="text-center mb-8">
-            <div class="mx-auto mb-5 w-20 h-20 rounded-2xl
-                        bg-gradient-to-br from-red-600 to-red-950
-                        border border-amber-400/30
-                        flex items-center justify-center
-                        shadow-lg shadow-red-950/40">
-                <span class="text-5xl text-amber-300">☥</span>
-            </div>
-
-            <h2 class="font-display text-2xl md:text-3xl font-bold tracking-widest text-amber-400">
-                CAIRO<span class="text-orange-200">TIMES</span>
-            </h2>
-
-            <p class="{{ app()->getLocale() === 'ar' ? 'text-xl' : 'text-xs' }} text-amber-100/40 tracking-[0.4em] mt-2 uppercase">
-                {{ __('auth.welcome_tagline') }}
-            </p>
+    {{-- Header --}}
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <h1 class="font-display text-4xl font-bold text-white">{{ __('auth.profile_title') }}</h1>
         </div>
 
-        {{-- Profile --}}
-        <div class="bg-red-950/40 border border-amber-400/20 rounded-2xl p-6 md:p-8 shadow-xl">
+        <a href="{{ route('profile.edit') }}" class="btn-primary self-start sm:self-auto">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+            </svg>
+            {{ __('auth.edit_profile') }}
+        </a>
+    </div>
 
-            {{-- Success Message --}}
+    {{-- Profile card --}}
+    <div class="surface overflow-hidden rounded-3xl">
+
+        <div class="relative h-36 bg-gradient-to-br from-pink-500/20 via-fuchsia-500/10 to-violet-500/20 sm:h-44">
+            <div class="absolute inset-0 bg-grid opacity-60"></div>
+            <div class="absolute -end-10 -top-10 h-40 w-40 rounded-full bg-pink-500/20 blur-3xl"></div>
+        </div>
+
+        <div class="px-6 pb-7 sm:px-8">
+            <div class="-mt-14 flex flex-col gap-5 sm:-mt-16 sm:flex-row sm:items-end sm:justify-between">
+                <div class="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-end sm:text-start">
+                    @if ($user->avatar)
+                        <img src="{{ Storage::url($user->avatar) }}" alt="{{ $user->firstname }}"
+                             class="h-28 w-28 shrink-0 rounded-2xl border-4 border-[#101015] object-cover shadow-2xl shadow-black/50">
+                    @else
+                        <div class="grid h-28 w-28 shrink-0 place-items-center rounded-2xl border-4 border-[#101015] bg-gradient-to-br from-pink-500 to-violet-600 text-3xl font-bold text-white shadow-2xl shadow-black/50">
+                            {{ mb_substr($user->firstname, 0, 1) }}{{ mb_substr($user->lastname, 0, 1) }}
+                        </div>
+                    @endif
+
+                    <div class="min-w-0 pb-1">
+                        <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">
+                            {{ $user->firstname }} {{ $user->lastname }}
+                        </h2>
+
+                        @if ($user->username)
+                            <p class="mt-1 flex items-center justify-center gap-1.5 text-sm text-pink-400 sm:justify-start" dir="ltr">
+                                <bdi class="font-medium tracking-wide">{{ '@' . $user->username }}</bdi>
+                            </p>
+                        @endif
+                    </div>
+                </div>
+
+                <p class="pb-1 text-center text-xs text-zinc-600 sm:text-end">
+                    {{ __('auth.member_since') }} {{ $user->created_at->format('M Y') }}
+                </p>
+            </div>
+
+            {{-- Success message --}}
             @if (session('status'))
-                <div class="mb-6 p-3 rounded-lg bg-green-900/40 border border-green-400/20 text-green-200 text-sm">
+                <div class="mt-6 rounded-lg border border-emerald-400/20 bg-emerald-500/10 p-3 text-sm text-emerald-300">
                     {{ session('status') }}
                 </div>
             @endif
 
-            {{-- User Information --}}
-            <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-
-                @if ($user->avatar)
-                    <img
-                        src="{{ Storage::url($user->avatar) }}"
-                        alt="{{ $user->firstname }}"
-                        class="w-24 h-24 shrink-0 rounded-full object-cover border-2 border-amber-400/50"
-                    >
-                @else
-                    <div class="w-24 h-24 shrink-0 rounded-full bg-red-800
-                                border-2 border-amber-400/50
-                                flex items-center justify-center
-                                text-3xl font-bold text-amber-300">
-                        {{ mb_substr($user->firstname, 0, 1) }}{{ mb_substr($user->lastname, 0, 1) }}
-                    </div>
-                @endif
-
-                <div class="min-w-0">
-                    <h1 class="font-display text-3xl font-bold text-amber-100">
-                        {{ $user->firstname }} {{ $user->lastname }}
-                    </h1>
-
-                    {{-- Username: Proper RTL/LTR Handling --}}
-                    @if ($user->username)
-                        <p class="text-amber-300 text-sm mt-2 flex items-center justify-center sm:justify-start gap-2"
-                           dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
-
-                            <span class="text-amber-100/50">
-                                {{ __('auth.username') }}:
-                            </span>
-
-                            <bdi dir="ltr" class="font-medium tracking-wide">
-                                {{ '@' . $user->username }}
-                            </bdi>
-                        </p>
-                    @endif
-
-                    <p class="text-orange-100/50 text-xs mt-2">
-                        {{ __('auth.member_since') }}
-                        {{ $user->created_at->format('M Y') }}
-                    </p>
-                </div>
-            </div>
-
             {{-- Biography --}}
             @if ($user->bio)
-                <div class="mt-7 pt-6 border-t border-amber-400/15">
-                    <h2 class="text-sm font-bold text-amber-300 mb-2">
-                        {{ __('auth.about') }}
-                    </h2>
-
-                    <p class="text-sm text-orange-100/70 leading-7">
-                        {{ $user->bio }}
-                    </p>
+                <div class="mt-7 border-t border-white/[0.07] pt-6">
+                    <h2 class="section-label">{{ __('auth.about') }}</h2>
+                    <p class="mt-3 text-sm leading-7 text-zinc-400">{{ $user->bio }}</p>
                 </div>
             @endif
 
-            {{-- Contact Information --}}
-            <div class="mt-7 pt-6 border-t border-amber-400/15">
-                <h2 class="text-sm font-bold text-amber-300 mb-4">
-                    {{ __('auth.contact_information') }}
-                </h2>
+            {{-- Contact --}}
+            <div class="mt-7 border-t border-white/[0.07] pt-6">
+                <h2 class="section-label">{{ __('auth.contact_information') }}</h2>
 
-                <div class="space-y-4 text-sm">
-
-                    <div>
-                        <p class="text-xs text-amber-100/40 mb-1">
-                            {{ __('auth.email') }}
-                        </p>
-
-                        <p class="text-amber-100 break-all" dir="ltr">
-                            {{ $user->email }}
-                        </p>
+                <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                    <div class="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4">
+                        <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-600">{{ __('auth.email') }}</p>
+                        <p class="mt-1.5 break-all text-sm text-zinc-300" dir="ltr">{{ $user->email }}</p>
                     </div>
 
                     @if ($user->phone)
-                        <div>
-                            <p class="text-xs text-amber-100/40 mb-1">
-                                {{ __('auth.phone') }}
-                            </p>
-
-                            <p class="text-amber-100" dir="ltr">
-                                {{ $user->phone }}
-                            </p>
+                        <div class="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4">
+                            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-600">{{ __('auth.phone') }}</p>
+                            <p class="mt-1.5 text-sm text-zinc-300" dir="ltr">{{ $user->phone }}</p>
                         </div>
                     @endif
-
                 </div>
             </div>
 
             {{-- Activity --}}
-            <div class="mt-7 pt-6 border-t border-amber-400/15">
+            <div class="mt-7 border-t border-white/[0.07] pt-6">
+                <h2 class="section-label">{{ __('auth.your_activity') }}</h2>
 
-                <h2 class="text-sm font-bold text-amber-300 mb-4">
-                    {{ __('auth.your_activity') }}
-                </h2>
+                <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    @php
+                        $stats = [
+                            ['value' => $user->articles()->count(), 'label' => __('auth.stat_articles'), 'tone' => 'text-pink-300', 'icon' => 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'],
+                            ['value' => $user->followers()->count(), 'label' => __('auth.stat_followers'), 'tone' => 'text-violet-300', 'icon' => 'M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m12-13a4 4 0 11-8 0 4 4 0 018 0zm4 4v6m3-3h-6'],
+                            ['value' => $user->following()->count(), 'label' => __('auth.stat_following'), 'tone' => 'text-rose-300', 'icon' => 'M15 19a6 6 0 00-12 0m6-10a4 4 0 110-8 4 4 0 010 8zm9-2v6m-3-3h6'],
+                            ['value' => $user->bookmarks()->count(), 'label' => __('auth.stat_bookmarks'), 'tone' => 'text-fuchsia-300', 'icon' => 'M6 4.75A1.75 1.75 0 017.75 3h8.5A1.75 1.75 0 0118 4.75V21l-6-3.5L6 21V4.75z'],
+                        ];
+                    @endphp
 
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-
-                    {{-- Articles --}}
-                    <div class="rounded-xl border border-amber-400/15 bg-black/10 p-4 text-center">
-                        <div class="w-10 h-10 mx-auto mb-3 rounded-lg bg-red-900/60 text-amber-300 flex items-center justify-center">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                                    d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
-                            </svg>
+                    @foreach ($stats as $stat)
+                        <div class="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4 text-center transition hover:border-pink-500/20 hover:bg-white/[0.04]">
+                            <div class="mx-auto mb-3 grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-gradient-to-br from-pink-500/15 to-violet-500/10 {{ $stat['tone'] }}">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="{{ $stat['icon'] }}"/>
+                                </svg>
+                            </div>
+                            <p class="font-display text-2xl font-bold text-white">{{ $stat['value'] }}</p>
+                            <p class="mt-1 text-[11px] text-zinc-600">{{ $stat['label'] }}</p>
                         </div>
-
-                        <p class="text-2xl font-bold text-amber-100">
-                            {{ $user->articles()->count() }}
-                        </p>
-
-                        <p class="text-xs text-amber-100/50 mt-1">
-                            {{ __('auth.stat_articles') }}
-                        </p>
-                    </div>
-
-                    {{-- Followers --}}
-                    <div class="rounded-xl border border-amber-400/15 bg-black/10 p-4 text-center">
-                        <div class="w-10 h-10 mx-auto mb-3 rounded-lg bg-amber-900/40 text-amber-300 flex items-center justify-center">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                                    d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m12-13a4 4 0 11-8 0 4 4 0 018 0zm4 4v6m3-3h-6"/>
-                            </svg>
-                        </div>
-
-                        <p class="text-2xl font-bold text-amber-100">
-                            {{ $user->followers()->count() }}
-                        </p>
-
-                        <p class="text-xs text-amber-100/50 mt-1">
-                            {{ __('auth.stat_followers') }}
-                        </p>
-                    </div>
-
-                    {{-- Following --}}
-                    <div class="rounded-xl border border-amber-400/15 bg-black/10 p-4 text-center">
-                        <div class="w-10 h-10 mx-auto mb-3 rounded-lg bg-red-900/60 text-amber-300 flex items-center justify-center">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                                    d="M15 19a6 6 0 00-12 0m6-10a4 4 0 110-8 4 4 0 010 8zm9-2v6m-3-3h6"/>
-                            </svg>
-                        </div>
-
-                        <p class="text-2xl font-bold text-amber-100">
-                            {{ $user->following()->count() }}
-                        </p>
-
-                        <p class="text-xs text-amber-100/50 mt-1">
-                            {{ __('auth.stat_following') }}
-                        </p>
-                    </div>
-
-                    {{-- Bookmarks --}}
-                    <div class="rounded-xl border border-amber-400/15 bg-black/10 p-4 text-center">
-                        <div class="w-10 h-10 mx-auto mb-3 rounded-lg bg-amber-900/40 text-amber-300 flex items-center justify-center">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                                    d="M6 4.75A1.75 1.75 0 017.75 3h8.5A1.75 1.75 0 0118 4.75V21l-6-3.5L6 21V4.75z"/>
-                            </svg>
-                        </div>
-
-                        <p class="text-2xl font-bold text-amber-100">
-                            {{ $user->bookmarks()->count() }}
-                        </p>
-
-                        <p class="text-xs text-amber-100/50 mt-1">
-                            {{ __('auth.stat_bookmarks') }}
-                        </p>
-                    </div>
-
+                    @endforeach
                 </div>
             </div>
-
-            {{-- Edit Profile Button --}}
-            <div class="mt-8">
-                <a href="{{ route('profile.edit') }}"
-                   class="block w-full text-center px-6 py-3 rounded-lg
-                          bg-gradient-to-r from-red-700 to-red-600
-                          hover:from-red-600 hover:to-red-500
-                          text-white font-bold border border-red-400/30
-                          shadow-lg shadow-red-950/40 transition duration-300">
-                    {{ __('auth.edit_profile') }}
-                </a>
-            </div>
-
         </div>
-
-        {{-- Footer --}}
-        <p class="mt-8 text-center text-xs text-amber-100/40 tracking-[0.3em] uppercase">
-            {{ __('auth.brand_footer') }}
-        </p>
-
     </div>
+
+    {{-- Footer --}}
+    <p class="mt-8 text-center text-[10px] uppercase tracking-[0.3em] text-zinc-600">
+        {{ __('auth.brand_footer') }}
+    </p>
+
 </div>
 
 @endsection

@@ -59,7 +59,7 @@ class EmailVerificationTest extends TestCase
         // (preg_match(..., $matches)): PHP fills $matches as an array with the actual matched strings
         // it can be any name else $matches!
         preg_match(
-            '~email/verify/' . $user->id . '/([A-Za-z0-9]+)~',
+            '~email/verify/[^/\s]+/([A-Za-z0-9]+)~',
             $log,
             $matches
         );
@@ -70,7 +70,7 @@ class EmailVerificationTest extends TestCase
 
         // Open the actual verification link.
         $url = route('verification.verify', [
-            'user' => $user->id,
+            'user' => $user->username,
             'token' => $token,
         ]);
 
@@ -95,7 +95,7 @@ class EmailVerificationTest extends TestCase
         $this->actingAs($user);
 
         $url = route('verification.verify', [
-            'user' => $user->id,
+            'user' => $user->username,
             'token' => 'wrong-token',
         ]);
 
@@ -117,7 +117,7 @@ class EmailVerificationTest extends TestCase
         $this->actingAs($user);
 
         $url = route('verification.verify', [
-            'user' => $user->id,
+            'user' => $user->username,
             'token' => $token,
         ]);
 

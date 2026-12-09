@@ -40,7 +40,7 @@ class FeedTest extends TestCase
              ->assertSee('Latest Article');
     }
 
-    public function test_for_you_shows_who_to_follow_sidebar(): void
+    public function test_for_you_provides_who_to_follow_data(): void
     {
         $user = User::factory()->create(['email_verified_at' => now()]);
         $popular = User::factory()->create(['firstname' => 'Popular']);
@@ -48,11 +48,10 @@ class FeedTest extends TestCase
 
         $this->actingAs($user)
              ->get('/feed')
-             ->assertSee('Popular')
-             ->assertSee(__('feed.who_to_follow'));
+             ->assertViewHas('topUsers', fn ($users) => $users->contains($popular));
     }
 
-    public function test_for_you_shows_top_articles(): void
+    public function test_for_you_provides_top_articles_data(): void
     {
         $user = User::factory()->create(['email_verified_at' => now()]);
         $hot = Article::factory()->published()->create(['title' => 'Hot Article']);
@@ -60,8 +59,7 @@ class FeedTest extends TestCase
 
         $this->actingAs($user)
              ->get('/feed')
-             ->assertSee('Hot Article')
-             ->assertSee(__('feed.top_articles'));
+             ->assertViewHas('topArticles', fn ($articles) => $articles->contains($hot));
     }
 
 
@@ -133,8 +131,8 @@ class FeedTest extends TestCase
 
         $this->actingAs($user)
              ->get('/feed')
-             ->assertDontSee('AlreadyFollowed')
-             ->assertSee('NotFollowed');
+             ->assertViewHas('topUsers', fn ($users) => ! $users->contains($followed)
+                 && $users->contains($notFollowed));
     }
 
     public function test_top_users_excludes_self(): void
@@ -154,16 +152,16 @@ class FeedTest extends TestCase
         );
     }
 
-    public function test_sidebar_user_removed_after_follow(): void
+    public function test_top_user_removed_from_suggestions_after_follow(): void
     {
         $user = User::factory()->create(['email_verified_at' => now()]);
         $target = User::factory()->create(['firstname' => 'Target']);
         Follow::factory()->count(3)->create(['following_id' => $target->id]);
 
-        // Visible before follow
+        // Suggested before follow
         $this->actingAs($user)
              ->get('/feed')
-             ->assertSee('Target');
+             ->assertViewHas('topUsers', fn ($users) => $users->contains($target));
 
         // Follow them
         Follow::factory()->create([
@@ -171,9 +169,9 @@ class FeedTest extends TestCase
             'following_id' => $target->id,
         ]);
 
-        // Gone from sidebar
+        // Gone from suggestions
         $this->actingAs($user)
              ->get('/feed')
-             ->assertDontSee('Target');
+             ->assertViewHas('topUsers', fn ($users) => ! $users->contains($target));
     }
 }

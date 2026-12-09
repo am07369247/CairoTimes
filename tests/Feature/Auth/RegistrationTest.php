@@ -25,7 +25,7 @@ class RegistrationTest extends TestCase
         ]);
         // assert == comfirm!
 
-        $response->assertRedirect('/');
+        $response->assertRedirect(route('verification.notice'));
 
         // Verifies the user is logged in via the session guard after registration
         $this->assertAuthenticated();

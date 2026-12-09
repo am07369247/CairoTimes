@@ -141,6 +141,7 @@
                                 <div class="flex items-center gap-2 mb-1 flex-wrap">
                                     <a href="{{ route('articles.show', $article) }}"
                                        target="_blank"
+                                       title="{{ $article->title }}"
                                        class="text-sm font-semibold text-gray-900 hover:text-red-700 truncate">
                                         {{ $article->title }}
                                     </a>
@@ -172,7 +173,7 @@
 
                                 <form method="POST"
                                       action="{{ route('admin.articles.destroy', $article) }}"
-                                      onsubmit="return confirm('{{ __('admin.confirm_delete_article') }}')"
+                                      data-confirm="{{ __('admin.confirm_delete_article') }}"
                                       class="inline-flex items-center leading-none">
                                     @csrf
                                     @method('DELETE')

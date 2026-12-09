@@ -13,9 +13,9 @@
             @csrf
             <button type="submit"
                     @class([
-                        'bg-gray-100 text-gray-600 border-gray-200 hover:bg-red-50 hover:text-red-600' => ! $isFollowing,
-                        'text-xs px-3 py-1 rounded-full font-semibold transition border whitespace-nowrap',
-                        'bg-red-600 text-white border-red-600 hover:bg-red-700' => $isFollowing,
+                        'whitespace-nowrap rounded-full border px-3 py-1 text-xs font-semibold transition',
+                        'border-white/10 bg-white/[0.04] text-zinc-400 hover:border-pink-500/30 hover:text-pink-300' => ! $isFollowing,
+                        'border-transparent bg-gradient-to-r from-pink-500 to-violet-500 text-white shadow-sm shadow-pink-950/30 hover:brightness-110' => $isFollowing,
                     ])>
                 {{ $isFollowing ? __('follows.unfollow') : __('follows.follow') }}
             </button>

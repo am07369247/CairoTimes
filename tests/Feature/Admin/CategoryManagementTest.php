@@ -14,7 +14,7 @@ class CategoryManagementTest extends TestCase
     public function test_guest_cannot_access_categories(): void
     {
         // 403 forbidden =>  the web server understood your request, but refuses to allow access to the requested page or resource
-        $this->get('/admin/categories')->assertForbidden();
+        $this->get('/admin/categories')->assertRedirect('/login');
     }
 
     public function test_regular_user_cannot_access_categories(): void

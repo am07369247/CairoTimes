@@ -114,6 +114,7 @@
                                     <span>·</span>
                                     <span>{{ __('admin.on') }}</span>
                                     <a href="{{ route('articles.show', $reaction->article) }}" target="_blank"
+                                       title="{{ $reaction->article->title }}"
                                        class="text-red-600 hover:underline truncate max-w-[250px]">
                                         {{ Str::limit($reaction->article->title, 40) }}
                                     </a>

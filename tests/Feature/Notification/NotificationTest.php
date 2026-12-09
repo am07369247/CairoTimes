@@ -103,7 +103,7 @@ class NotificationTest extends TestCase
         $follower = User::factory()->create(['email_verified_at' => now()]);
         $target = User::factory()->create();
 
-        $this->actingAs($follower)->post("/users/{$target->id}/follow");
+        $this->actingAs($follower)->post("/users/{$target->username}/follow");
 
         Notification::assertSentTo($target, NewFollowerNotification::class);
     }
