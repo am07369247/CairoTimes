@@ -5,7 +5,7 @@
     $initials = mb_substr($author->firstname ?? '', 0, 1)
         . mb_substr($author->lastname ?? '', 0, 1);
 
-    $excerpt = Str::limit(trim(strip_tags($article->content)), 190);
+    $excerpt = Str::limit(trim(strip_tags(preg_replace('/\[\[media:\d+\]\]/', '', $article->content ?? ''))), 190);
 @endphp
 
 <article class="surface surface-hover group relative overflow-hidden rounded-2xl p-4 sm:p-5">

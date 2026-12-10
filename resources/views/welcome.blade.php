@@ -13,6 +13,9 @@
             ? route('register')
             : ($isVerified ? route('articles.create') : route('verification.notice'));
 
+        $prevSlideLabel = app()->getLocale() === 'ar' ? 'الشريحة السابقة' : 'Previous slide';
+        $nextSlideLabel = app()->getLocale() === 'ar' ? 'الشريحة التالية' : 'Next slide';
+
         $slides = [
             [
                 'key' => 'read',
@@ -126,6 +129,7 @@
             </div>
 
             <div class="no-scrollbar mx-auto mt-6 flex max-w-xl snap-x snap-mandatory overflow-x-auto scroll-smooth"
+                 id="tour-track"
                  data-tour-track tabindex="0" aria-label="{{ __('feed.discover') }}">
                 @foreach ($slides as $slide)
                     <div data-tour-slide class="w-full shrink-0 snap-center">
@@ -245,13 +249,33 @@
                 @endforeach
             </div>
 
-            {{-- Dots --}}
-            <div class="mt-5 flex items-center justify-center gap-2" data-tour-dots>
-                @foreach ($slides as $slide)
-                    <button type="button" data-tour-dot
-                            class="h-1.5 w-1.5 rounded-full bg-white/15 transition-all duration-300 hover:bg-white/30"
-                            aria-label="{{ $slide['title'] }}"></button>
-                @endforeach
+            {{-- Slide controls --}}
+            <div class="mt-5 flex items-center justify-center gap-3">
+                <button type="button"
+                        data-tour-prev
+                        disabled
+                        aria-controls="tour-track"
+                        aria-label="{{ $prevSlideLabel }}"
+                        class="grid h-9 w-9 place-items-center rounded-full border border-white/[0.07] bg-white/[0.02] text-zinc-500 transition hover:border-white/15 hover:bg-white/[0.05] hover:text-white disabled:pointer-events-none disabled:opacity-30">
+                    <span class="inline-block text-lg leading-none rtl:rotate-180" aria-hidden="true">‹</span>
+                </button>
+
+                <div class="flex items-center justify-center gap-2" data-tour-dots>
+                    @foreach ($slides as $slide)
+                        <button type="button" data-tour-dot
+                                class="h-1.5 w-1.5 rounded-full bg-white/15 transition-all duration-300 hover:bg-white/30"
+                                aria-controls="tour-track"
+                                aria-label="{{ $slide['title'] }}"></button>
+                    @endforeach
+                </div>
+
+                <button type="button"
+                        data-tour-next
+                        aria-controls="tour-track"
+                        aria-label="{{ $nextSlideLabel }}"
+                        class="grid h-9 w-9 place-items-center rounded-full border border-white/[0.07] bg-white/[0.02] text-zinc-500 transition hover:border-white/15 hover:bg-white/[0.05] hover:text-white disabled:pointer-events-none disabled:opacity-30">
+                    <span class="inline-block text-lg leading-none rtl:rotate-180" aria-hidden="true">›</span>
+                </button>
             </div>
 
             @auth
@@ -333,9 +357,14 @@
             const slides = [...track.querySelectorAll('[data-tour-slide]')];
             const dots = [...document.querySelectorAll('[data-tour-dot]')];
             const counter = document.querySelector('[data-tour-count]');
+            const prevButton = document.querySelector('[data-tour-prev]');
+            const nextButton = document.querySelector('[data-tour-next]');
             let frame = null;
+            let activeIndex = 0;
 
             const setActive = (index) => {
+                activeIndex = index;
+
                 dots.forEach((dot, i) => {
                     dot.className = i === index
                         ? 'h-1.5 w-6 rounded-full bg-gradient-to-r from-pink-500 to-violet-500 transition-all duration-300'
@@ -344,6 +373,14 @@
                 });
 
                 if (counter) counter.textContent = `${index + 1} / ${slides.length}`;
+                if (prevButton) prevButton.disabled = index === 0;
+                if (nextButton) nextButton.disabled = index === slides.length - 1;
+            };
+
+            const goTo = (index) => {
+                const target = Math.max(0, Math.min(slides.length - 1, index));
+                slides[target]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                setActive(target);
             };
 
             const nearest = () => {
@@ -379,10 +416,12 @@
 
             dots.forEach((dot, index) => {
                 dot.addEventListener('click', () => {
-                    slides[index].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-                    setActive(index);
+                    goTo(index);
                 });
             });
+
+            prevButton?.addEventListener('click', () => goTo(activeIndex - 1));
+            nextButton?.addEventListener('click', () => goTo(activeIndex + 1));
 
             setActive(0);
         });

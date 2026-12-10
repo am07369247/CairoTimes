@@ -40,11 +40,7 @@
                 @endforeach
             </div>
 
-            @if ($followingArticles->hasPages())
-                <div class="mt-6">
-                    {{ $followingArticles->links() }}
-                </div>
-            @endif
+            <x-pagination :paginator="$followingArticles" class="mt-6" />
         @endif
 
     </x-feed-shell>

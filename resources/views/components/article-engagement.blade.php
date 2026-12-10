@@ -50,6 +50,17 @@
 
     $activeType = $activeReaction ? \App\Enums\ReactionType::tryFrom($activeReaction) : null;
 
+    $reactionPalette = [
+        'like'  => '#3b82f6',
+        'love'  => '#ec4899',
+        'laugh' => '#f59e0b',
+        'wow'   => '#a855f7',
+        'sad'   => '#38bdf8',
+        'angry' => '#f43f5e',
+    ];
+
+    $sortedTypeCounts = $typeCounts->filter(fn ($count) => $count > 0)->sortDesc();
+
     $bookmarkPayload = $bookmark ? [
         'id'         => $bookmark->id,
         'group_id'   => $bookmark->bookmark_group_id,
@@ -75,6 +86,94 @@
      data-total="{{ $totalReactions }}"
      data-counts="{{ json_encode($typeCounts) }}"
      data-bookmark="{{ json_encode($bookmarkPayload) }}">
+
+    @if ($isArticle)
+        <div data-reaction-summary
+             aria-live="polite"
+             @class([
+                 'relative mb-3 overflow-hidden rounded-2xl border border-white/[0.07] bg-gradient-to-br from-white/[0.05] via-white/[0.02] to-transparent',
+                 'hidden' => $totalReactions === 0,
+             ])>
+            <span class="pointer-events-none absolute -end-10 -top-12 h-28 w-28 rounded-full bg-pink-500/10 blur-3xl"></span>
+            <span class="pointer-events-none absolute -bottom-12 -start-10 h-28 w-28 rounded-full bg-violet-500/10 blur-3xl"></span>
+
+            <div class="relative px-4 py-4">
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+                    <div class="flex items-center gap-3.5">
+                        <div class="flex -space-x-2 rtl:space-x-reverse" data-reaction-stack>
+                            @foreach ($sortedTypeCounts as $type => $count)
+                                @php
+                                    $bubbleType = \App\Enums\ReactionType::tryFrom((string) $type);
+                                    $bubbleColor = $reactionPalette[$type] ?? '#ec4899';
+                                @endphp
+
+                                @if ($bubbleType)
+                                    <span role="img"
+                                          aria-label="{{ $bubbleType->label() }}: {{ $count }}"
+                                          class="grid h-9 w-9 place-items-center rounded-full border-2 border-[#0b0b10] bg-gradient-to-br from-[#232330] to-[#101017] text-lg"
+                                          style="box-shadow: 0 0 0 1px {{ $bubbleColor }}40, 0 12px 26px -14px {{ $bubbleColor }}aa;"
+                                          title="{{ $bubbleType->label() }}: {{ $count }}">
+                                        <span aria-hidden="true">{{ $bubbleType->emoji() }}</span>
+                                    </span>
+                                @endif
+                            @endforeach
+                        </div>
+
+                        <div>
+                            <p class="font-display text-2xl font-bold leading-none text-white" data-reaction-total>{{ $totalReactions }}</p>
+                            <p class="mt-1 text-[9px] font-bold uppercase tracking-[0.2em] text-zinc-500">{{ __('feed.reactions') }}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-1 sm:ms-auto" data-reaction-breakdown>
+                        @foreach ($sortedTypeCounts as $type => $count)
+                            @php
+                                $chipType = \App\Enums\ReactionType::tryFrom((string) $type);
+                                $chipColor = $reactionPalette[$type] ?? '#ec4899';
+                            @endphp
+
+                            @if ($chipType)
+                                <span data-reaction-chip="{{ $chipType->value }}"
+                                      aria-label="{{ $chipType->label() }}: {{ $count }}"
+                                      title="{{ $chipType->label() }}: {{ $count }}"
+                                      class="inline-flex items-center gap-1 rounded-full border border-white/[0.06] bg-white/[0.02] px-2 py-1 transition"
+                                      @if ($activeReaction === $chipType->value)
+                                          style="border-color: {{ $chipColor }}66; background-color: {{ $chipColor }}1f; box-shadow: 0 0 20px -10px {{ $chipColor }}cc;"
+                                      @endif>
+                                    <span class="text-sm leading-none" aria-hidden="true">{{ $chipType->emoji() }}</span>
+                                    <span class="text-[11px] font-bold tabular-nums" style="color: {{ $chipColor }}" data-reaction-chip-count>{{ $count }}</span>
+                                    <span class="hidden text-[9px] font-semibold text-zinc-500 sm:inline">{{ $chipType->label() }}</span>
+                                </span>
+                            @endif
+                        @endforeach
+                    </div>
+                </div>
+
+                <div class="mt-3 flex h-1.5 gap-0.5 overflow-hidden rounded-full bg-white/[0.05]" data-reaction-meter aria-hidden="true">
+                    @php
+                        $meterTypes = collect($reactionTypes)
+                            ->sortByDesc(fn ($reactionType) => (int) ($typeCounts[$reactionType->value] ?? 0));
+                    @endphp
+
+                    @foreach ($meterTypes as $segmentType)
+                        @php
+                            $segmentCount = (int) ($typeCounts[$segmentType->value] ?? 0);
+                            $segmentColor = $reactionPalette[$segmentType->value] ?? '#ec4899';
+                            $segmentWidth = $totalReactions > 0 ? round($segmentCount / $totalReactions * 100, 2) : 0;
+                        @endphp
+
+                        <span data-reaction-segment="{{ $segmentType->value }}"
+                              @class([
+                                  'h-full rounded-full transition-[width] duration-500 ease-out',
+                                  'hidden' => $segmentCount === 0,
+                              ])
+                              style="width: {{ $segmentWidth }}%; background: linear-gradient(90deg, {{ $segmentColor }}, {{ $segmentColor }}b3); box-shadow: 0 0 12px {{ $segmentColor }}55;"
+                              title="{{ $segmentType->label() }}: {{ $segmentCount }}"></span>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    @endif
 
     <div class="flex flex-wrap items-center gap-x-2.5 gap-y-2" data-js-only>
         @if ($canInteract)
@@ -106,25 +205,6 @@
                     <span @class(['min-w-3 text-[11px] font-bold tabular-nums text-zinc-500', 'hidden' => $totalReactions === 0])>{{ $totalReactions }}</span>
                 @endunless
             </a>
-        @endif
-
-        @if ($isArticle)
-            <div class="flex items-center gap-2 text-xs text-zinc-500">
-                <div class="hidden -space-x-1.5 rtl:space-x-reverse" data-reaction-stack>
-                    @foreach ($typeCounts->sortDesc() as $type => $count)
-                        @php $bubbleType = \App\Enums\ReactionType::tryFrom((string) $type); @endphp
-
-                        @if ($bubbleType && $count > 0)
-                            <span class="grid h-6 w-6 place-items-center rounded-full border border-white/10 bg-[#17171f] text-[11px] shadow-lg shadow-black/40"
-                                  title="{{ $bubbleType->label() }} ({{ $count }})">
-                                {{ $bubbleType->emoji() }}
-                            </span>
-                        @endif
-                    @endforeach
-                </div>
-
-                <span data-reaction-total>{{ __('feed.reactions') }}: {{ $totalReactions }}</span>
-            </div>
         @endif
 
         @if ($canInteract)
@@ -283,8 +363,17 @@
                 if (!config || roots.length === 0) return;
 
                 const reactionMeta = new Map(config.reactions.map((reaction) => [reaction.type, reaction]));
+                const reactionColors = {
+                    like: '#3b82f6',
+                    love: '#ec4899',
+                    laugh: '#f59e0b',
+                    wow: '#a855f7',
+                    sad: '#38bdf8',
+                    angry: '#f43f5e',
+                };
                 const state = new WeakMap();
                 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const formatCount = (value) => Number(value).toLocaleString('en-US');
 
                 const toastHost = document.createElement('div');
                 toastHost.className = 'pointer-events-none fixed inset-x-0 bottom-6 z-[140] flex flex-col items-center gap-2 px-4';
@@ -406,7 +495,13 @@
                     const label = root.querySelector('[data-react-label]');
                     const count = root.querySelector('[data-react-count]');
                     const totalLabel = root.querySelector('[data-reaction-total]');
+                    const summary = root.querySelector('[data-reaction-summary]');
+                    const breakdown = root.querySelector('[data-reaction-breakdown]');
+                    const meter = root.querySelector('[data-reaction-meter]');
                     const stack = root.querySelector('[data-reaction-stack]');
+                    const sortedCounts = Object.entries(current.counts)
+                        .filter(([, value]) => Number(value) > 0)
+                        .sort((a, b) => Number(b[1]) - Number(a[1]));
 
                     if (reactButton) {
                         reactButton.dataset.active = active ? 'true' : 'false';
@@ -422,29 +517,94 @@
                         count.classList.toggle('hidden', current.total === 0);
                     }
 
-                    if (totalLabel) {
-                        totalLabel.textContent = config.strings.reactions + ': ' + current.total;
-                    }
+                    if (totalLabel) totalLabel.textContent = formatCount(current.total);
+                    if (summary) summary.classList.toggle('hidden', current.total === 0);
 
                     if (stack) {
                         stack.innerHTML = '';
 
-                        Object.entries(current.counts)
-                            .filter(([, value]) => Number(value) > 0)
-                            .sort((a, b) => Number(b[1]) - Number(a[1]))
-                            .slice(0, 4)
-                            .forEach(([type, value]) => {
-                                const meta = reactionMeta.get(type);
-                                if (!meta) return;
+                        sortedCounts.slice(0, 4).forEach(([type, value]) => {
+                            const meta = reactionMeta.get(type);
+                            if (!meta) return;
 
-                                const bubble = document.createElement('span');
-                                bubble.className = 'grid h-6 w-6 place-items-center rounded-full border border-white/10 bg-[#17171f] text-[11px] shadow-lg shadow-black/40';
-                                bubble.title = meta.label + ' (' + value + ')';
-                                bubble.textContent = meta.emoji;
-                                stack.appendChild(bubble);
-                            });
+                            const color = reactionColors[type] || '#ec4899';
+                            const bubble = document.createElement('span');
+                            bubble.className = 'grid h-9 w-9 place-items-center rounded-full border-2 border-[#0b0b10] bg-gradient-to-br from-[#232330] to-[#101017] text-lg';
+                            bubble.style.boxShadow = '0 0 0 1px ' + color + '40, 0 12px 26px -14px ' + color + 'aa';
+                            bubble.title = meta.label + ': ' + value;
+                            bubble.setAttribute('role', 'img');
+                            bubble.setAttribute('aria-label', meta.label + ': ' + value);
+
+                            const glyph = document.createElement('span');
+                            glyph.setAttribute('aria-hidden', 'true');
+                            glyph.textContent = meta.emoji;
+
+                            bubble.appendChild(glyph);
+                            stack.appendChild(bubble);
+                        });
 
                         stack.classList.toggle('hidden', current.total === 0);
+                    }
+
+                    if (breakdown) {
+                        breakdown.innerHTML = '';
+
+                        sortedCounts.forEach(([type, value]) => {
+                            const meta = reactionMeta.get(type);
+                            if (!meta) return;
+
+                            const color = reactionColors[type] || '#ec4899';
+                            const isActive = current.active === type;
+                            const chip = document.createElement('span');
+                            chip.dataset.reactionChip = type;
+                            chip.title = meta.label + ': ' + value;
+                            chip.setAttribute('aria-label', meta.label + ': ' + value);
+                            chip.className = 'inline-flex items-center gap-1 rounded-full border border-white/[0.06] bg-white/[0.02] px-2 py-1 transition';
+
+                            if (isActive) {
+                                chip.style.borderColor = color + '66';
+                                chip.style.backgroundColor = color + '1f';
+                                chip.style.boxShadow = '0 0 20px -10px ' + color + 'cc';
+                            }
+
+                            const glyph = document.createElement('span');
+                            glyph.className = 'text-sm leading-none';
+                            glyph.setAttribute('aria-hidden', 'true');
+                            glyph.textContent = meta.emoji;
+
+                            const amount = document.createElement('span');
+                            amount.className = 'text-[11px] font-bold tabular-nums';
+                            amount.style.color = color;
+                            amount.textContent = formatCount(value);
+
+                            const action = document.createElement('span');
+                            action.className = 'hidden text-[9px] font-semibold text-zinc-500 sm:inline';
+                            action.textContent = meta.label;
+
+                            chip.append(glyph, amount, action);
+                            breakdown.appendChild(chip);
+                        });
+
+                        breakdown.classList.toggle('hidden', current.total === 0);
+                    }
+
+                    if (meter) {
+                        const segments = Array.from(meter.querySelectorAll('[data-reaction-segment]'));
+
+                        segments
+                            .sort((a, b) => Number(current.counts[b.dataset.reactionSegment] || 0) - Number(current.counts[a.dataset.reactionSegment] || 0))
+                            .forEach((segment) => {
+                                const type = segment.dataset.reactionSegment;
+                                const value = Number(current.counts[type] || 0);
+                                const meta = reactionMeta.get(type);
+
+                                segment.classList.toggle('hidden', value === 0);
+                                segment.style.width = current.total > 0 ? ((value / current.total) * 100).toFixed(2) + '%' : '0%';
+                                segment.title = (meta ? meta.label : type) + ': ' + value;
+                                meter.appendChild(segment);
+                            });
+
+                        meter.classList.toggle('hidden', current.total === 0);
                     }
 
                     const bookmarkButton = root.querySelector('[data-bookmark-button]');

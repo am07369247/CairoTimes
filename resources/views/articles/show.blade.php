@@ -1,11 +1,15 @@
 @extends('layouts.blog')
 
+@php
+    $plainContent = preg_replace('/\[\[media:\d+\]\]/', '', $article->content ?? '');
+@endphp
+
 @section('title', $article->title . ' — CairoTimes')
-@section('meta_description', Str::limit(strip_tags($article->content), 155))
+@section('meta_description', Str::limit(strip_tags($plainContent), 155))
 
 @section('content')
     @php
-        $plain = trim(strip_tags($article->content));
+        $plain = trim(strip_tags($plainContent));
         $firstSentence = preg_split('/(?<=[.!?؟])\s+/u', $plain)[0] ?? '';
         $initials = mb_substr($article->author->firstname, 0, 1) . mb_substr($article->author->lastname, 0, 1);
     @endphp

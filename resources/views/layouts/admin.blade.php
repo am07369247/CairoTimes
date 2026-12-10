@@ -213,7 +213,7 @@
     <div class="relative z-10 flex min-h-screen">
 
         {{-- Desktop sidebar --}}
-        <aside class="hidden w-64 flex-shrink-0 flex-col border-e border-white/[0.06] bg-[#0b0b10]/80 backdrop-blur-2xl md:sticky md:top-0 md:flex md:h-screen">
+        <aside class="hidden w-64 flex-shrink-0 flex-col border-e border-white/[0.06] bg-[#0b0b10]/80 backdrop-blur-2xl md:flex">
 
             <div class="border-b border-white/[0.06] p-5">
                 <a href="{{ route('admin.dashboard') }}" class="group flex items-center gap-3">
@@ -229,7 +229,7 @@
                 </a>
             </div>
 
-            <nav class="scrollbar-thin flex-1 space-y-1 overflow-y-auto p-3">
+            <nav class="space-y-1 p-3">
                 <div class="px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-600">{{ __('admin.nav_section_main') }}</div>
 
                 @php

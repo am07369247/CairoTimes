@@ -7,7 +7,7 @@
     @php
         $isFiltered = request('category') || request('tag');
         $featured = $articles->first();
-        $plain = fn ($t) => Str::limit(trim(strip_tags($t)), 200);
+        $plain = fn ($t) => Str::limit(trim(strip_tags(preg_replace('/\[\[media:\d+\]\]/', '', $t ?? ''))), 200);
         $initials = fn ($u) => mb_substr($u->firstname, 0, 1) . mb_substr($u->lastname, 0, 1);
     @endphp
 

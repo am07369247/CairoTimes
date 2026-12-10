@@ -3,6 +3,8 @@
     $isVerified = $user?->hasVerifiedEmail();
     $isAdmin = $user?->role === 'admin';
     $unreadCount = $user ? $user->unreadNotifications()->count() : 0;
+    $locales = config('app.available_locales', ['en' => 'English']);
+    $currentLocale = app()->getLocale();
 
     $navLink = 'rounded-lg px-3 py-2 text-sm font-medium transition';
     $navActive = 'bg-white/[0.06] text-white';
@@ -55,6 +57,24 @@
 
         {{-- Actions --}}
         <div class="ms-auto flex items-center gap-2 lg:ms-0">
+            <div class="hidden items-center rounded-full border border-white/[0.07] bg-white/[0.02] p-0.5 sm:flex"
+                 role="group"
+                 aria-label="{{ __('articles.language') }}">
+                @foreach ($locales as $code => $name)
+                    <a href="{{ request()->fullUrlWithQuery(['lang' => $code]) }}"
+                       hreflang="{{ $code }}"
+                       title="{{ $name }}"
+                       @if ($currentLocale === $code) aria-current="true" @endif
+                       @class([
+                           'rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] transition',
+                           'bg-gradient-to-r from-pink-500 to-violet-500 text-white shadow-md shadow-pink-500/25' => $currentLocale === $code,
+                           'text-zinc-500 hover:text-white' => $currentLocale !== $code,
+                       ])>
+                        {{ $code }}
+                    </a>
+                @endforeach
+            </div>
+
             @auth
                 @if ($isVerified)
                     <a href="{{ route('articles.create') }}" class="btn-primary hidden sm:inline-flex">
@@ -108,7 +128,7 @@
     </div>
 
     {{-- Mobile menu --}}
-    <div id="mobile-menu" class="hidden border-t border-white/[0.06] bg-[#08080c]/95 px-4 py-4 backdrop-blur-2xl lg:hidden">
+    <div id="mobile-menu" class="hidden max-h-[calc(100vh-72px)] overflow-y-auto border-t border-white/[0.06] bg-[#08080c]/95 px-4 py-4 backdrop-blur-2xl lg:hidden">
         <nav class="mx-auto flex max-w-7xl flex-col gap-1 text-sm">
             <a href="{{ route('home') }}" class="rounded-xl px-3 py-2.5 text-zinc-300 transition hover:bg-white/[0.04] hover:text-white">{{ __('articles.nav_home') }}</a>
             <a href="{{ route('articles.index') }}" class="rounded-xl px-3 py-2.5 text-zinc-300 transition hover:bg-white/[0.04] hover:text-white">{{ __('articles.title') }}</a>
@@ -142,6 +162,27 @@
                 </div>
             @endauth
 
+            <div class="mt-2 border-t border-white/[0.06] pt-3" aria-label="{{ __('articles.language') }}">
+                <p class="mb-1.5 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-600">
+                    {{ __('articles.language') }}
+                </p>
+
+                <div class="grid grid-cols-2 gap-1.5">
+                    @foreach ($locales as $code => $name)
+                        <a href="{{ request()->fullUrlWithQuery(['lang' => $code]) }}"
+                           hreflang="{{ $code }}"
+                           title="{{ $name }}"
+                           @if ($currentLocale === $code) aria-current="true" @endif
+                           @class([
+                               'rounded-xl border px-3 py-2 text-center text-xs font-semibold transition',
+                               'border-pink-500/30 bg-pink-500/10 text-pink-200' => $currentLocale === $code,
+                               'border-white/[0.07] text-zinc-400 hover:border-white/15 hover:text-white' => $currentLocale !== $code,
+                           ])>
+                            {{ $name }}
+                        </a>
+                    @endforeach
+                </div>
+            </div>
         </nav>
     </div>
 </header>

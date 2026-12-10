@@ -3,6 +3,16 @@
 @section('title', __('feed.for_you') . ' — CairoTimes')
 
 @section('content')
+    @php
+        $latestArticles = \App\Models\Article::query()
+            ->where('status', 'published')
+            ->with(['author', 'category'])
+            ->withCount(['comments', 'reactions', 'bookmarks'])
+            ->latest()
+            ->paginate(12)
+            ->withQueryString();
+    @endphp
+
     <x-feed-shell active="foryou" :top-users="$topUsers" :top-articles="$topArticles">
 
         <div class="mb-4 flex items-end justify-between gap-3">
@@ -13,7 +23,7 @@
             </div>
 
             <span class="shrink-0 rounded-lg border border-white/[0.07] bg-white/[0.02] px-3 py-1 text-[10px] font-bold text-zinc-500">
-                {{ $latestArticles->count() }} {{ __('articles.stories') }}
+                {{ $latestArticles->total() }} {{ __('articles.stories') }}
             </span>
         </div>
 
@@ -35,6 +45,8 @@
                     <x-feed-article :article="$article" />
                 @endforeach
             </div>
+
+            <x-pagination :paginator="$latestArticles" class="mt-6" />
         @endif
 
     </x-feed-shell>
